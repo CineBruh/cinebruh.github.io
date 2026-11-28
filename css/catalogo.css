@@ -9,6 +9,16 @@
 .stat{background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);padding:var(--s3) var(--s4);box-shadow:var(--shadow-sm)}
 .stat b{font-family:var(--display);font-size:var(--fs-2xl);display:block;line-height:1;margin-bottom:var(--s1)}
 .stat span{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.hero-pick{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--gap-group)}
+.hero-pick-label{font-size:var(--fs-md);color:var(--muted);font-weight:600}
+.hero-pick-btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--h-ctl-lg);padding:0 var(--s5);background:var(--accent);color:#fff;border:3px solid var(--border);border-radius:var(--r-pill);box-shadow:var(--shadow-sm);font-family:var(--display);font-size:var(--fs-md);font-weight:800;letter-spacing:.4px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.hero-pick-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.hero-pick-btn:active{transform:translate(1px,1px);box-shadow:none}
+[data-theme="dark"] .hero-pick-btn{background:#E3B23C;color:#1a0f14}
+@media (max-width:600px){
+  .hero-pick{gap:var(--s2)}
+  .hero-pick-btn{width:100%;justify-content:center}
+}
 
 /* ---------- Filtros (a faixa de busca + categorias gruda no topo ao rolar) ---------- */
 .filter-cats{position:sticky;top:0;z-index:45;background:var(--bg);border-bottom:3px solid var(--border);padding:var(--s3) 0}

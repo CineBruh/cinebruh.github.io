@@ -389,3 +389,32 @@ function failCatalog(err){
   console.error('Falha ao carregar data.json:', err);
   shelves.innerHTML = '<div class="empty">Não consegui carregar o catálogo agora 😢<br>Tente recarregar a página em instantes.</div>';
 }
+
+/* sortear uma obra disponível (respeita os filtros ativos quando houver resultados; senão sorteia de todo o catálogo) */
+let lastPickedSlug = '';
+const btnSortear = document.getElementById('btn-sortear');
+if(btnSortear){
+  btnSortear.addEventListener('click', ()=>{
+    if(!DATA_READY) return;
+    let pool = DATA.filter(it => matches(it) && isPlayable(it));
+    let fallback = false;
+    if(!pool.length){
+      pool = DATA.filter(isPlayable);
+      fallback = true;
+    }
+    if(!pool.length){
+      if(typeof toast === 'function') toast('Ainda não há obras disponíveis para assistir no catálogo.');
+      return;
+    }
+    if(pool.length > 1 && lastPickedSlug){
+      pool = pool.filter(it => it._slug !== lastPickedSlug);
+    }
+    const it = pool[Math.floor(Math.random() * pool.length)];
+    lastPickedSlug = it._slug;
+    if(typeof toast === 'function'){
+      const prefix = fallback ? '🎲 Nada nos filtros atuais — sorteamos do catálogo: ' : '🎲 Obra sorteada: ';
+      toast(`${prefix}<b>${esc(it.t)}</b>`, 4000);
+    }
+    openWork(it);
+  });
+}
