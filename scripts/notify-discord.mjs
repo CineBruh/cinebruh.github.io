@@ -44,6 +44,12 @@ const rotulo = s => s.n ? `T${s.n}` : s.l;
 // Extras (spin-off, especial, OVA) têm número 1001+ e o nome em "l" (ver buildEpisodes no sync-drive.mjs).
 // Vídeo "(SEM REAÇÃO)" (sr) é o original esperando o react: não conta como react novo.
 const epMap = eps => new Map((eps || []).filter(e => !e.sr).map(e => [e.n, e.n > 1000 ? (e.l || 'Extra') : null]));
+
+// Filme/VOD só está "no ar" quando há vídeo com reação no Drive (ou link direto de arquivo)
+const temVideoFilme = w =>
+  (w.episodes || []).some(e => !e.sr)
+  || (w.seasons || []).some(s => (s.episodes || []).some(e => !e.sr))
+  || /\/file\/d\//.test(w.url || '');
 function epsPorTemporada(w) {
   const m = new Map();
   if (w.episodes) m.set('', epMap(w.episodes));
@@ -129,9 +135,14 @@ async function main() {
       continue;
     }
 
-    // Filme saiu da fila = react novo
+    // Filme saiu da fila ou recebeu o vídeo no Drive = react novo
     if (SEM_EPISODIOS.has(w.cat)) {
-      if (status(w) === 'completo' && status(a) !== 'completo') reacts.push(`🍿 ${nome(w)} · react do filme no ar!`);
+      const prontoAntes = status(a) === 'completo' && temVideoFilme(a);
+      const prontoAgora = status(w) === 'completo' && temVideoFilme(w);
+      if (prontoAgora && !prontoAntes) reacts.push(`🍿 ${nome(w)} · react do filme no ar!`);
+      else if (status(w) === 'completo' && status(a) !== 'completo' && !temVideoFilme(w)) {
+        concluidas.push(`✅ ${nome(w)} foi concluído! · em breve no Drive`);
+      }
       continue;
     }
 
