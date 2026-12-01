@@ -297,7 +297,7 @@ function tagEpisodes(eps, cl) {
 // "fde" = números desses episódios faltantes (para o aviso do Discord listar quais eps foram assistidos).
 function faltaNoDrive(eps, cl) {
   if (!cl) return { fd: 0, fde: [] };
-  const list = (eps || []).filter(e => !e.sr);
+  const list = eps || [];
   const tem = new Set(list.map(e => e.n));
   const extrasDrive = list.filter(e => e.l || e.n === 0).length;
   let missNorm = 0, doneExtras = 0;
