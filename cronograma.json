@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-01T00:01:10-03:00",
+  "atualizadoEm": "2026-12-01T05:01:18-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -51,13 +51,6 @@
       "lang": "dub",
       "eps": "T1 Eps 1 ao 6",
       "patrocinador": "DoctorFoxtrot"
-    },
-    {
-      "titulo": "To Your Eternity",
-      "cat": "animes",
-      "lang": "dub",
-      "eps": "T2 Eps 1 e 2",
-      "patrocinador": "Emir_Emir_Emir_"
     },
     {
       "titulo": "The Ancient Magus' Bride",
@@ -211,8 +204,15 @@
       "titulo": "The Unwanted Undead Adventurer",
       "cat": "animes",
       "lang": "leg",
-      "eps": "T1 Eps 1 ao 5",
+      "eps": "T1 Eps 3 ao 5",
       "patrocinador": "DudsHentaii"
+    },
+    {
+      "titulo": "To Your Eternity",
+      "cat": "animes",
+      "lang": "dub",
+      "eps": "T2 Eps 1 e 2",
+      "patrocinador": "Emir_Emir_Emir_"
     },
     {
       "titulo": "You and I Are Polar Opposites",
