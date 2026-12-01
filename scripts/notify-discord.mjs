@@ -72,6 +72,42 @@ function descreverNovos(novos) {
   return [nums.length ? faixa(nums) : '', ...extras].filter(Boolean).join(' + ');
 }
 
+// Formata lista de números para o progresso do Trello: [6] → "6", [6, 7] → "6 e 7", [6, 7, 8] → "6 a 8", [6, 8, 10] → "6, 8 e 10"
+function listaEps(nums) {
+  const s = [...nums].sort((a, b) => a - b);
+  if (s.length === 1) return `${s[0]}`;
+  if (s.length === 2) return `${s[0]} e ${s[1]}`;
+  const seguidos = s.every((n, i) => i === 0 || n === s[i - 1] + 1);
+  if (seguidos) return `${s[0]} a ${s.at(-1)}`;
+  return `${s.slice(0, -1).join(', ')} e ${s.at(-1)}`;
+}
+
+// Compara episódios marcados no Trello que ainda faltam no Site (antes vs depois) e descreve o progresso
+function descreverProgressoTrello(antesObj, depoisObj) {
+  const fdA = antesObj?.fd || 0, fdD = depoisObj?.fd || 0;
+  if (!fdD) return null;
+  const fdeD = depoisObj?.fde || [];
+  let novosNums = [], extraCount = 0;
+
+  if (antesObj?.fde) {
+    const velhos = new Set(antesObj.fde);
+    novosNums = fdeD.filter(n => !velhos.has(n));
+    const extrasA = Math.max(0, fdA - antesObj.fde.length);
+    const extrasD = Math.max(0, fdD - fdeD.length);
+    extraCount = Math.max(0, extrasD - extrasA);
+  } else if (fdD > fdA) {
+    const delta = fdD - fdA;
+    if (fdeD.length >= fdD) novosNums = fdeD.slice(-delta);
+    else extraCount = delta;
+  }
+
+  const total = novosNums.length + extraCount;
+  if (!total) return null;
+  const qtd = total === 1 ? 'Mais 1 episódio assistido' : `Mais ${total} episódios assistidos`;
+  const det = novosNums.length ? ` (${listaEps(novosNums)})` : '';
+  return `${qtd}${det}, em breve no Site`;
+}
+
 async function lerJSON(arquivo) {
   try { return JSON.parse(await readFile(arquivo, 'utf8')); } catch { return null; }
 }
@@ -122,7 +158,7 @@ async function main() {
   const antes  = new Map(antigo.data.map(w => [chave(w), w]));
   const depois = new Map(novo.data.map(w => [chave(w), w]));
 
-  const concluidas = [], reacts = [], novas = [], fila = [], vods = [];
+  const concluidas = [], reacts = [], progresso = [], novas = [], fila = [], vods = [];
 
   for (const [k, w] of depois) {
     const a = antes.get(k);
@@ -141,17 +177,18 @@ async function main() {
       const prontoAgora = status(w) === 'completo' && temVideoFilme(w);
       if (prontoAgora && !prontoAntes) reacts.push(`🍿 ${nome(w)} · react do filme no ar!`);
       else if (status(w) === 'completo' && status(a) !== 'completo' && !temVideoFilme(w)) {
-        concluidas.push(`✅ ${nome(w)} foi concluído! · em breve no Drive`);
+        concluidas.push(`✅ ${nome(w)} foi concluído! · em breve no Site`);
       }
       continue;
     }
 
-    // Obra concluída (se o Trello já marcou tudo mas faltam vídeos no Drive, avisa que estão subindo)
-    const emBreve = n => n ? ` · ${n > 1 ? `${n} eps` : '1 ep'} em breve no Drive` : '';
+    // Obra concluída (se o Trello já marcou tudo mas faltam vídeos, avisa que estão em breve no Site)
+    const emBreve = n => n ? ` · ${n > 1 ? `${n} eps` : '1 ep'} em breve no Site` : '';
     const fdObra = (w.fd || 0) + (w.seasons || []).reduce((t, s) => t + (s.fd || 0), 0);
-    if (status(w) === 'completo' && status(a) !== 'completo') concluidas.push(`✅ ${nome(w)} foi concluído!${emBreve(fdObra)}`);
+    const concluiuObra = status(w) === 'completo' && status(a) !== 'completo';
+    if (concluiuObra) concluidas.push(`✅ ${nome(w)} foi concluído!${emBreve(fdObra)}`);
 
-    // Episódios novos, por temporada
+    // Episódios novos no Site (Drive)
     const epsA = epsPorTemporada(a);
     for (const [temp, eps] of epsPorTemporada(w)) {
       const velhos = epsA.get(temp) || new Map();
@@ -159,11 +196,22 @@ async function main() {
       if (novos.length) reacts.push(`▶️ ${nome(w)}${temp ? ` · ${temp}` : ''} · ${descreverNovos(novos)}`);
     }
 
-    // Temporada que ficou verde (sem repetir quando a obra inteira foi concluída)
-    if (status(w) !== 'completo') {
-      const tempsA = new Map((a.seasons || []).map(s => [rotulo(s), s.s]));
-      for (const s of w.seasons || [])
-        if (s.s === 'g' && tempsA.get(rotulo(s)) !== 'g') concluidas.push(`🟢 ${nome(w)} · ${rotulo(s)} completa${emBreve(s.fd)}`);
+    // Temporada que ficou verde e progresso parcial no Trello (sem duplicar quando concluiu agora)
+    const tempsAObj = new Map((a.seasons || []).map(s => [rotulo(s), s]));
+    if (w.seasons) {
+      for (const s of w.seasons) {
+        const sAnt = tempsAObj.get(rotulo(s));
+        const concluiuTemp = !concluiuObra && s.s === 'g' && sAnt?.s !== 'g';
+        if (concluiuTemp) {
+          concluidas.push(`🟢 ${nome(w)} · ${rotulo(s)} completa${emBreve(s.fd)}`);
+        } else if (!concluiuObra) {
+          const msg = descreverProgressoTrello(sAnt, s);
+          if (msg) progresso.push(`👀 ${nome(w)} · ${rotulo(s)} · ${msg}`);
+        }
+      }
+    } else if (!concluiuObra) {
+      const msg = descreverProgressoTrello(a, w);
+      if (msg) progresso.push(`👀 ${nome(w)} · ${msg}`);
     }
   }
 
@@ -171,6 +219,7 @@ async function main() {
   const novidades = montar([
     ['Concluídos', concluidas],
     ['Reacts novos', reacts],
+    ['Progresso nas lives', progresso],
     ['Novos no catálogo', novas],
     ['Entraram na fila', fila],
     ['VODs novos', vods],

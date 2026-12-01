@@ -294,19 +294,22 @@ function tagEpisodes(eps, cl) {
   }
 }
 // "fd" = episódios já marcados como assistidos no Trello que ainda não estão no Drive (vídeo subindo).
-// O aviso do Discord usa pra dizer "em breve no Drive" quando a temporada é concluída antes do upload.
+// "fde" = números desses episódios faltantes (para o aviso do Discord listar quais eps foram assistidos).
 function faltaNoDrive(eps, cl) {
-  if (!cl) return 0;
-  const list = eps || [];
+  if (!cl) return { fd: 0, fde: [] };
+  const list = (eps || []).filter(e => !e.sr);
   const tem = new Set(list.map(e => e.n));
   const extrasDrive = list.filter(e => e.l || e.n === 0).length;
   let missNorm = 0, doneExtras = 0;
+  const fde = [];
   for (const i of cl.items) {
     if (!i.done) continue;
-    if (i.n != null && i.n > 0) { if (!tem.has(i.n)) missNorm++; }
-    else if (i.n === 0 || EXTRA_RX.test(i.text || '')) doneExtras++;
+    if (i.n != null && i.n > 0) {
+      if (!tem.has(i.n)) { missNorm++; fde.push(i.n); }
+    } else if (i.n === 0 || EXTRA_RX.test(i.text || '')) doneExtras++;
   }
-  return missNorm + Math.max(0, doneExtras - extrasDrive);
+  fde.sort((a, b) => a - b);
+  return { fd: missNorm + Math.max(0, doneExtras - extrasDrive), fde };
 }
 function mergeSeasons(w, c) {
   const cls = c.checklists;
@@ -318,26 +321,30 @@ function mergeSeasons(w, c) {
       if (s.ep && s.ep.length) s.s = (c.kind === 'completo' || (cl && clDone(cl))) ? 'g' : (cl ? 'y' : s.s);
       tagEpisodes(s.ep, cl);
       const pg = paidUpTo(cl); if (pg) s.pg = pg;
-      const fd = faltaNoDrive(s.ep, cl); if (fd) s.fd = fd;
+      const { fd, fde } = faltaNoDrive(s.ep, cl);
+      if (fd) s.fd = fd;
+      if (fde.length) s.fde = fde;
     }
     // temporada/parte que só existe no Trello (paga, mas ainda sem vídeo no Drive)
     for (const cl of cls) if (!used.has(cl) && cl.items.length) {
       const pg = paidUpTo(cl);
-      const fd = faltaNoDrive([], cl);
-      w.seasons.push({ ...(cl.n != null ? { n: cl.n } : { l: cl.l }), s: clDone(cl) ? 'g' : cl.items.some(i => i.done) ? 'y' : 'r', ...(pg ? { pg } : {}), ...(fd ? { fd } : {}) });
+      const { fd, fde } = faltaNoDrive([], cl);
+      w.seasons.push({ ...(cl.n != null ? { n: cl.n } : { l: cl.l }), s: clDone(cl) ? 'g' : cl.items.some(i => i.done) ? 'y' : 'r', ...(pg ? { pg } : {}), ...(fd ? { fd } : {}), ...(fde.length ? { fde } : {}) });
     }
     w.seasons.sort((a, b) => (a.n ?? 1e3) - (b.n ?? 1e3));
   } else if (w.episodes) {
     const cl = cls.find(cl => cl.n === 1) || (cls.length === 1 ? cls[0] : null);
     tagEpisodes(w.episodes, cl);
     const pg = paidUpTo(cl); if (pg) w.pg = pg;
-    const fd = faltaNoDrive(w.episodes, cl); if (fd) w.fd = fd;
+    const { fd, fde } = faltaNoDrive(w.episodes, cl);
+    if (fd) w.fd = fd;
+    if (fde.length) w.fde = fde;
   } else if (cls.some(cl => cl.items.length) && c.cat !== 'filmes') {
     // obra sem vídeo nenhum no Drive: mostra as temporadas do Trello (sem link)
     w.seasons = cls.filter(cl => cl.items.length).map(cl => {
       const pg = paidUpTo(cl);
-      const fd = faltaNoDrive([], cl);
-      return { ...(cl.n != null ? { n: cl.n } : { l: cl.l }), s: clDone(cl) ? 'g' : cl.items.some(i => i.done) ? 'y' : 'r', ...(pg ? { pg } : {}), ...(fd ? { fd } : {}) };
+      const { fd, fde } = faltaNoDrive([], cl);
+      return { ...(cl.n != null ? { n: cl.n } : { l: cl.l }), s: clDone(cl) ? 'g' : cl.items.some(i => i.done) ? 'y' : 'r', ...(pg ? { pg } : {}), ...(fde.length ? { fde } : {}), ...(fd ? { fd } : {}) };
     });
   }
 }
@@ -364,6 +371,7 @@ function applyCard(o, w, c) {
   if (w.episodes && w.episodes.length) o.episodes = w.episodes;
   if (w.pg) o.pg = w.pg;                                                 // obra sem temporadas: pago até o ep N
   if (w.fd) o.fd = w.fd;                                                 // eps assistidos que ainda não subiram pro Drive
+  if (w.fde && w.fde.length) o.fde = w.fde;                              // números desses eps (para aviso no Discord)
   if (w.seasons && w.seasons.length) o.seasons = w.seasons;
   if (w.add) o.add = w.add;
   if (w.upd && w.upd !== w.add) o.upd = w.upd;
