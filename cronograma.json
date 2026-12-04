@@ -1,44 +1,10 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-03T08:01:15-03:00",
+  "atualizadoEm": "2026-12-04T00:01:16-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
-    {
-      "data": "2026-12-03",
-      "itens": [
-        {
-          "titulo": "Just Chatting",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "My Gift Lvl 9999 Unlimited Gacha: Backstabbed in a Backwater Dungeon, I'm Out for Revenge!",
-          "cat": "animes",
-          "lang": "leg",
-          "eps": "Eps 9, 10, 11 e 12.",
-          "patrocinador": "Redivo_",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "Eu Quero Comer seu Pâncreas",
-          "cat": "filmes",
-          "lang": "leg",
-          "eps": "Filme por QTNecros",
-          "patrocinador": "QTNecros",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "Kaiju No. 8",
-          "cat": "animes",
-          "lang": "dub",
-          "eps": "Eps 19, 20, 21, 22 e 23.",
-          "patrocinador": "GODMWLS",
-          "status": "confirmado"
-        }
-      ],
-      "hora": "12h"
-    },
     {
       "data": "2026-12-04",
       "itens": [
@@ -137,6 +103,12 @@
       "status": "standby",
       "eps": "T2 Ep 1",
       "patrocinador": "Mateuz_Indisponivel"
+    },
+    {
+      "titulo": "Eu Quero Comer seu Pâncreas",
+      "cat": "filmes",
+      "lang": "leg",
+      "patrocinador": "QTNecros"
     },
     {
       "titulo": "Akira (1988)",
