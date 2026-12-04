@@ -420,7 +420,9 @@ async function tmdbSearch(title, type) {
 }
 async function tmdbById(ref) {
   const [type, id] = String(ref).split('/');
-  return type && id ? tmdbDetails(type, id) : null;
+  if (!type || !id) return null;
+  // Se o cartão veio com número solto (ex.: filme dentro de Animações/Animes) e 404ou no tipo padrão, tenta o outro tipo
+  return (await tmdbDetails(type, id)) || tmdbDetails(type === 'tv' ? 'movie' : 'tv', id);
 }
 
 // Outros nomes que valem na busca do site (sem repetir o título exibido nem nomes iguais).
@@ -639,7 +641,9 @@ async function main() {
     } else if (c && c.tmdb) {                                              // já resolvido antes
       hit = fresh ? c : (await tmdbById(c.tmdb)) || c;
     } else {
-      hit = await tmdbSearch(w.t, w.cat === 'filmes' ? 'movie' : 'tv');   // busca por nome
+      const primary = w.cat === 'filmes' ? 'movie' : 'tv';
+      const fallback = primary === 'tv' ? 'movie' : 'tv';
+      hit = (await tmdbSearch(w.t, primary)) || (await tmdbSearch(w.t, fallback));   // busca por nome (tenta o outro tipo se não achar)
     }
 
     if (hit && hit.tmdb) cache[w.t] = { url: hit.url || (c && c.url) || null, tmdb: hit.tmdb, ano: hit.ano || null, aka: hit.aka || [], akav: hit.akav || (c && c.akav) || 1 };
