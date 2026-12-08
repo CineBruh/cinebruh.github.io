@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-08T13:01:33-03:00",
+  "atualizadoEm": "2026-12-08T15:01:07-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -143,7 +143,7 @@
       "titulo": "The Ancient Magus' Bride",
       "cat": "animes",
       "lang": "dub",
-      "eps": "T1 Eps 1 ao 6",
+      "eps": "T1 Eps 2 ao 6",
       "patrocinador": "Emir_Emir_Emir_"
     },
     {
