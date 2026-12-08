@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-08T09:01:14-03:00",
+  "atualizadoEm": "2026-12-08T12:01:19-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -297,7 +297,7 @@
       "titulo": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
       "cat": "animes",
       "lang": "dub",
-      "eps": "T1 Eps 3 ao 9",
+      "eps": "T1 Eps 3 ao 10",
       "patrocinador": "HomemPassarod"
     },
     {
@@ -311,7 +311,7 @@
       "titulo": "You and I Are Polar Opposites",
       "cat": "animes",
       "lang": "dub",
-      "eps": "T1 Eps 1 ao 5",
+      "eps": "T1 Eps 1 ao 6",
       "patrocinador": "QTNecros"
     },
     {
