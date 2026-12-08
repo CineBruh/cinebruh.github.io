@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-08T06:01:17-03:00",
+  "atualizadoEm": "2026-12-08T08:01:20-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -190,12 +190,6 @@
       "status": "standby",
       "eps": "T2 Ep 1",
       "patrocinador": "Mateuz_Indisponivel"
-    },
-    {
-      "titulo": "Sussurros do Coração",
-      "cat": "filmes",
-      "lang": "leg",
-      "patrocinador": "TykWolf"
     },
     {
       "titulo": "Akira (1988)",
