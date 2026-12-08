@@ -1,36 +1,10 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-07T23:01:06-03:00",
+  "atualizadoEm": "2026-12-08T00:01:18-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
-    {
-      "data": "2026-12-07",
-      "itens": [
-        {
-          "titulo": "Just chatting",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "Buddy Daddies",
-          "cat": "animes",
-          "lang": "leg",
-          "eps": "9, 10, 11 e 12 - final",
-          "patrocinador": "DFlauzem",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "Agents of the Four Seasons Dance of Spring",
-          "cat": "animes",
-          "lang": "dub",
-          "eps": "7 e 8 OU Eu Quero Comer seu Pâncreas",
-          "patrocinador": "QTNecros",
-          "status": "confirmado"
-        }
-      ],
-      "hora": "12h"
-    },
     {
       "data": "2026-12-08",
       "itens": [
