@@ -1,10 +1,99 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-07T00:01:06-03:00",
+  "atualizadoEm": "2026-12-07T21:01:19-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
-  "dias": [],
+  "dias": [
+    {
+      "data": "2026-12-07",
+      "itens": [
+        {
+          "titulo": "Just chatting",
+          "status": "confirmado"
+        }
+      ],
+      "hora": "12h"
+    },
+    {
+      "data": "2026-12-08",
+      "itens": [
+        {
+          "titulo": "Just Chatting",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "SAKAMOTO DAYS",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 20, 21 e 22 - final",
+          "patrocinador": "MD_Professor",
+          "status": "confirmado"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-09",
+      "itens": [
+        {
+          "titulo": "Just Chatting",
+          "status": "confirmado"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-10",
+      "itens": [
+        {
+          "titulo": "Just Chatting",
+          "status": "confirmado"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-11",
+      "itens": [
+        {
+          "titulo": "Just Chatting",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "HAIKYU!!",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Ep 9 e 10",
+          "patrocinador": "Austeroz, QTNecros",
+          "status": "confirmado"
+        }
+      ]
+    },
+    {
+      "data": "2026-12-12",
+      "itens": [
+        {
+          "titulo": "Kaiju No. 8",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 19, 20, 21, 22 e 23.",
+          "patrocinador": "GODMWLS",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Eu Quero Comer seu Pâncreas",
+          "cat": "filmes",
+          "lang": "leg",
+          "eps": "Filme por QTNecros",
+          "patrocinador": "QTNecros",
+          "status": "confirmado"
+        }
+      ],
+      "folga": true
+    },
+    {
+      "data": "2026-12-13",
+      "folga": true
+    }
+  ],
   "fila": [
     {
       "titulo": "Dan Da Dan",
@@ -77,12 +166,6 @@
       "status": "standby",
       "eps": "T2 Ep 1",
       "patrocinador": "Mateuz_Indisponivel"
-    },
-    {
-      "titulo": "Eu Quero Comer seu Pâncreas",
-      "cat": "filmes",
-      "lang": "leg",
-      "patrocinador": "QTNecros"
     },
     {
       "titulo": "Akira (1988)",
@@ -179,13 +262,6 @@
       "lang": "dub",
       "eps": "T2 Ep 3",
       "patrocinador": "DenisTrigo1"
-    },
-    {
-      "titulo": "HAIKYU!!",
-      "cat": "animes",
-      "lang": "dub",
-      "eps": "T1 Eps 9 e 10",
-      "patrocinador": "Austeroz, QTNecros"
     },
     {
       "titulo": "The Unwanted Undead Adventurer",
