@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-07T21:01:19-03:00",
+  "atualizadoEm": "2026-12-07T22:01:23-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -10,6 +10,22 @@
       "itens": [
         {
           "titulo": "Just chatting",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Buddy Daddies",
+          "cat": "animes",
+          "lang": "leg",
+          "eps": "9, 10, 11 e 12 - final",
+          "patrocinador": "DFlauzem",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Agents of the Four Seasons Dance of Spring",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "7 e 8 OU Eu Quero Comer seu Pâncreas",
+          "patrocinador": "QTNecros",
           "status": "confirmado"
         }
       ],
@@ -29,6 +45,14 @@
           "eps": "Eps 20, 21 e 22 - final",
           "patrocinador": "MD_Professor",
           "status": "confirmado"
+        },
+        {
+          "titulo": "Romantic Killer",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 1, 2 e 3",
+          "patrocinador": "HarleShine",
+          "status": "confirmado"
         }
       ]
     },
@@ -37,6 +61,14 @@
       "itens": [
         {
           "titulo": "Just Chatting",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Yu Yu Hakusho",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 4, 5 e 6",
+          "patrocinador": "Redivo_",
           "status": "confirmado"
         }
       ]
@@ -210,6 +242,13 @@
       "patrocinador": "Locknell"
     },
     {
+      "titulo": "Jujutsu Kaisen 0",
+      "cat": "filmes",
+      "lang": "dub",
+      "status": "standby",
+      "patrocinador": "Locknell"
+    },
+    {
       "titulo": "Mobile Suit Gundam (Filmes 1, 2 e 3)",
       "cat": "filmes",
       "lang": "leg",
@@ -222,13 +261,6 @@
       "lang": "leg",
       "status": "standby",
       "patrocinador": "DoctorFoxtrot"
-    },
-    {
-      "titulo": "Jujutsu Kaisen 0",
-      "cat": "filmes",
-      "lang": "dub",
-      "status": "standby",
-      "patrocinador": "Locknell"
     },
     {
       "titulo": "Kaizoku Sentai Gokaiger",
