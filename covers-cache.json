@@ -1707,5 +1707,42 @@
       "The Grinch"
     ],
     "akav": 2
+  },
+  "O Jardim das Palavras": {
+    "url": "https://image.tmdb.org/t/p/w500/6TFbmnHFUxWEnqqjyf8gR2s5Hxf.jpg",
+    "tmdb": "movie/198375",
+    "ano": 2013,
+    "aka": [
+      "言の葉の庭",
+      "The Garden of Words",
+      "O Jardim das Palavras",
+      "Koto no Ha no Niwa",
+      "Kotonoha no Niwa",
+      "The Garden of Kotonoha",
+      "The Garden of Kotonoha",
+      "言叶之庭",
+      "언어의 정원",
+      "Kotonoha no Niwa"
+    ],
+    "akav": 2
+  },
+  "5 Centímetros por Segundo": {
+    "url": "https://image.tmdb.org/t/p/w500/mPa31QlUnTe2p9GHFibv0UIiiqR.jpg",
+    "tmdb": "movie/38142",
+    "ano": 2007,
+    "aka": [
+      "秒速5センチメートル",
+      "5 Centimeters per Second",
+      "Cinco Centímetros por Segundo",
+      "초속 5 센티미터",
+      "Byōsoku 5 Senchimētoru",
+      "5 Centimeters Per Second: A Chain of Short Stories About Their Distance",
+      "5 cm per Second",
+      "Byôsoku 5 Senchimêtoru",
+      "Byousoku 5 Centimeter",
+      "Five Centimeters per Second",
+      "秒速５センチメートル"
+    ],
+    "akav": 2
   }
 }
