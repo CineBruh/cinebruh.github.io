@@ -14,7 +14,7 @@
 .hero-pick-btn{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--h-ctl-lg);padding:0 var(--s5);background:var(--accent);color:#fff;border:3px solid var(--border);border-radius:var(--r-pill);box-shadow:var(--shadow-sm);font-family:var(--display);font-size:var(--fs-md);font-weight:800;letter-spacing:.4px;cursor:pointer;transition:transform .12s,box-shadow .12s}
 .hero-pick-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
 .hero-pick-btn:active{transform:translate(1px,1px);box-shadow:none}
-[data-theme="dark"] .hero-pick-btn{background:#E3B23C;color:#1a0f14}
+[data-theme="dark"] .hero-pick-btn{background:#ff68b4;color:#1a0f14}
 @media (max-width:600px){
   .hero-pick{gap:var(--s2)}
   .hero-pick-btn{width:100%;justify-content:center}
@@ -40,7 +40,7 @@
 .pill[data-cat="vods"] .ic{background:var(--vods)}
 .pill.active{color:#fff}
 .pill[data-cat="todos"].active{background:var(--ink);color:#fff}
-[data-theme="dark"] .pill[data-cat="todos"].active{background:#E3B23C;color:#1a0f14}
+[data-theme="dark"] .pill[data-cat="todos"].active{background:#ff68b4;color:#1a0f14}
 .pill[data-cat="animes"].active{background:var(--animes)}
 .pill[data-cat="filmes"].active{background:var(--filmes)}
 .pill[data-cat="series"].active{background:var(--series)}
