@@ -46,7 +46,7 @@ function renderHome(site){
     <div class="home-card">
       <div class="home-avatar">${av ? `<img src="${esc(av)}" alt="${esc(c.nome)}" style="object-position:${esc(avPos)}" onerror="this.remove()">` : ''}🦩</div>
       <div class="home-id">
-        <h1>${esc(c.nome || 'Cinebruh')}</h1>
+        <h1>${esc(c.nomeInicio || c.nome || 'Cinebruh')}</h1>
         ${idInfo.length ? `<div class="home-handle">${idInfo.join(' · ')}</div>` : ''}
       </div>
     </div>

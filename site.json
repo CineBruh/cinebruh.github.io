@@ -3,6 +3,7 @@
 
   "canal": {
     "nome": "Bruna Rodrigues",
+    "nomeInicio": "Faribruh",
     "apelido": "Bruh",
     "handle": "Faribruh_",
     "slogan": "Alegrando sua madrugada com papinho, react e gameplay",
@@ -59,14 +60,15 @@
 
   "precos": {
     "aviso": "Os conteúdos comprados ajudam muito e a Bruna é muito grata por cada um. Mas, como tem um cronograma e depende de horários e disponibilidade, nem sempre dá pra assistir no mesmo dia da compra. Quando surge uma vaga ou um reagendamento, ela faz o possível pra encaixar antes.",
-    "_leiaItens": "O preço de episódio depende da DURAÇÃO, não da categoria. maxMin = até quantos minutos vale aquela faixa (curto até 30, médio até 60, longo acima disso). Filme: até 150 min (2h30), depois disso é 'filme-longo'. Bits = o que a Bruna recebe (a Twitch fica com uma parte), por isso valem mais que o preço em reais.",
+    "_leiaItens": "O preço de episódio depende da DURAÇÃO, não da categoria. maxMin = até quantos minutos vale aquela faixa (curto até 30, médio até 60, longo acima disso). Filme: até 150 min (2h30), até 210 min (3h30) e acima de 3h30. Bits = o que a Bruna recebe (a Twitch fica com uma parte), por isso valem mais que o preço em reais.",
     "itens": [
       { "id": "curto",       "tipo": "eps",    "nome": "Episódio curto",     "valor": 12,   "bits": 250,  "maxMin": 30,  "desc": "UM episódio de até 30 min, o tamanho de um anime (~20 min). Vale pra anime, animação ou série curta." },
       { "id": "curto-5",     "tipo": "eps",    "nome": "5+ episódios curtos", "valor": 50,   "bits": 1000, "eps": 5,      "desc": "A partir de 5 episódios curtos, cada um sai a R$10. Ex.: 5 eps = R$50, 8 eps = R$80.", "destaque": "Mais pedido · R$10 por ep" },
       { "id": "medio",       "tipo": "eps",    "nome": "Episódio até 1h",    "valor": 20,   "bits": 400,  "maxMin": 60,  "desc": "UM episódio de série (ou anime e animação mais longos) de 30 min até 1h." },
       { "id": "longo",       "tipo": "eps",    "nome": "Episódio de 1h+",    "valor": 30,   "bits": 600,                 "desc": "UM episódio com mais de 1h." },
-      { "id": "filme",       "tipo": "filmes", "nome": "Filme",              "valor": 40,   "bits": 800,  "maxMin": 150, "desc": "UM filme à sua escolha, de até 2h30." },
-      { "id": "filme-longo", "tipo": "filmes", "nome": "Filme 2h30+",        "valor": null, "bits": null,                "desc": "UM filme à sua escolha, com mais de 2h30." }
+      { "id": "filme",       "tipo": "filmes", "nome": "Filme até 2h30",     "valor": 40,   "bits": 800,  "maxMin": 150, "desc": "UM filme à sua escolha, de até 2h30." },
+      { "id": "filme-longo", "tipo": "filmes", "nome": "Filme até 3h30",     "valor": 80,   "bits": 1600, "maxMin": 210, "desc": "UM filme à sua escolha, de 2h30 até 3h30." },
+      { "id": "filme-extra", "tipo": "filmes", "nome": "Filme 3h30+",        "valor": 120,  "bits": 2400,                "desc": "UM filme à sua escolha, com mais de 3h30." }
     ],
     "pacote": { "minEps": 5, "valorPorEp": 10, "bitsPorEp": 200, "faixas": ["curto"], "desc": "A partir de 5 episódios curtos (anime, animação ou série curta), cada um sai a R$10.", "_leia": "faixas: em quais faixas de duração o pacote vale (curto, medio, longo). bitsPorEp: bits por episódio no pacote (1000 bits ÷ 5)." }
   },

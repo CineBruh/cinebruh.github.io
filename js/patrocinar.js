@@ -239,7 +239,7 @@ function detailHTML(d, type){
     const q = quote({hint:'filmes', min:runtime});
     price = q.valor != null
       ? `<b>Filme${runtime ? ` (${fmtMin(runtime)})` : ''}:</b> ${fmtBRL(q.valor)}${q.bits ? ` ou ${q.bits} bits` : ''}.`
-      : `<b>Filme com mais de 2h30${runtime ? ` (${fmtMin(runtime)})` : ''}:</b> valor a combinar com a Bruna.`;
+      : `<b>Filme${runtime ? ` (${fmtMin(runtime)})` : ''}:</b> valor a combinar com a Bruna.`;
   } else {
     /* episódio: o preço vem da duração. Sem duração no TMDB, palpite: anime = curto, série = até 1h */
     const hint = anime ? 'curto' : 'medio';
@@ -346,15 +346,18 @@ const incentiveMetaUrl = () => (typeof SITE !== 'undefined' && SITE && SITE.doac
 const useIncentive = it => !!(it && it.meta && !apiLivePixUrl());
 const precoItem = id => { const p = PRECO(); return p ? (p.itens||[]).find(i=>i.id===id) || null : null; };
 const fmtBRL = v => 'R$' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2});
-const FAIXA_NOME = { curto:'Episódio curto', medio:'Episódio até 1h', longo:'Episódio de 1h+', filme:'Filme', 'filme-longo':'Filme 2h30+' };
-const isFilme = f => f === 'filme' || f === 'filme-longo';
+const FAIXA_NOME = { curto:'Episódio curto', medio:'Episódio até 1h', longo:'Episódio de 1h+', filme:'Filme até 2h30', 'filme-longo':'Filme até 3h30', 'filme-extra':'Filme 3h30+' };
+const isFilme = f => f === 'filme' || f === 'filme-longo' || f === 'filme-extra';
 function pacoteVale(f){ const pc = PRECO() && PRECO().pacote; return !!pc && (pc.faixas || ['curto']).includes(f); }
 
 /* faixa pela duração (minutos). Sem duração, usa o palpite: 'filmes', 'curto' ou 'medio' */
 function faixaOf(min, hint = 'curto'){
   if(hint === 'filmes' || isFilme(hint)){
-    const f = precoItem('filme'), lim = (f && f.maxMin) || 120;
-    return min ? (min > lim ? 'filme-longo' : 'filme') : (hint === 'filme-longo' ? 'filme-longo' : 'filme');
+    const f1 = precoItem('filme'), lim1 = (f1 && f1.maxMin) || 150;
+    const f2 = precoItem('filme-longo'), lim2 = (f2 && f2.maxMin) || 210;
+    if(!min) return isFilme(hint) ? hint : 'filme';
+    if(min <= lim1) return 'filme';
+    return min <= lim2 ? 'filme-longo' : 'filme-extra';
   }
   if(!min) return ['curto','medio','longo'].includes(hint) ? hint : 'curto';
   const c = precoItem('curto'), m = precoItem('medio');
@@ -386,7 +389,7 @@ function ranges(arr){
 function renderPrecos(site){
   const box = document.getElementById('price-grid'), p = site.precos;
   if(!box || !p) return;
-  const cls = { curto:'a', 'curto-5':'a', medio:'s', longo:'s', filme:'f', 'filme-longo':'f' };
+  const cls = { curto:'a', 'curto-5':'a', medio:'s', longo:'s', filme:'f', 'filme-longo':'f', 'filme-extra':'f' };
   const pc = p.pacote;
   box.innerHTML = (p.itens||[]).map(i => `<div class="price ${cls[i.id]||'s'}${i.destaque ? ' hot' : ''}">
       ${i.destaque ? `<span class="price-hot">⭐ ${esc(i.destaque)}</span>` : ''}
@@ -456,7 +459,7 @@ const calcBox = document.getElementById('calc');
 const cIn = id => document.getElementById(id);
 const DUR = {
   eps:    [['curto','Curto · até 30 min'], ['medio','Até 1h'], ['longo','Mais de 1h']],
-  filmes: [['filme','Até 2h30'], ['filme-longo','Mais de 2h30']],
+  filmes: [['filme','Até 2h30'], ['filme-longo','De 2h30 a 3h30'], ['filme-extra','Mais de 3h30']],
 };
 
 function calcRead(){
