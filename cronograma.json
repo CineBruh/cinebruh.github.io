@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-09T00:01:09-03:00",
+  "atualizadoEm": "2026-12-09T08:01:33-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -30,12 +30,18 @@
           "status": "confirmado"
         },
         {
-          "titulo": "Full Metal Alchemist Brotherhood: Eps 13, 14 e 15",
+          "titulo": "Fullmetal Alchemist: Brotherhood",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 13, 14 e 15",
           "patrocinador": "Lamerione",
           "status": "confirmado"
         },
         {
-          "titulo": "Re Zero: Eps 1 e 2 - versão do diretor",
+          "titulo": "Re:ZERO -Starting Life in Another World-",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 1 e 2 - versão do diretor",
           "patrocinador": "HarleShine",
           "status": "confirmado"
         }
