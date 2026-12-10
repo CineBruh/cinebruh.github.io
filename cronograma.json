@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-09T18:01:15-03:00",
+  "atualizadoEm": "2026-12-09T21:01:10-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -297,7 +297,14 @@
       "titulo": "NIPPON SANGOKU: The Three Nations of the Crimson Sun",
       "cat": "animes",
       "lang": "dub",
-      "eps": "T1 Eps 3 ao 10",
+      "eps": "T1 Eps 3 ao 12",
+      "patrocinador": "HomemPassarod"
+    },
+    {
+      "titulo": "The Promised Neverland",
+      "cat": "animes",
+      "lang": "leg",
+      "eps": "T1 Eps 4 e 5",
       "patrocinador": "HomemPassarod"
     },
     {
