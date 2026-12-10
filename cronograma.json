@@ -1,7 +1,7 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-10T00:01:06-03:00",
+  "atualizadoEm": "2026-12-10T03:01:23-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
@@ -43,6 +43,22 @@
           "lang": "dub",
           "eps": "Ep 9 e 10",
           "patrocinador": "Austeroz, QTNecros",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Romantic Killer",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 1, 2 e 3",
+          "patrocinador": "HarleShine",
+          "status": "confirmado"
+        },
+        {
+          "titulo": "Yu Yu Hakusho",
+          "cat": "animes",
+          "lang": "dub",
+          "eps": "Eps 4, 5 e 6",
+          "patrocinador": "Redivo_",
           "status": "confirmado"
         }
       ]
