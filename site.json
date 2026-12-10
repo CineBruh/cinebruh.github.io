@@ -167,7 +167,7 @@
   "offline": {
     "_leia": "Aba Reacts Offline: transmissão (câmera + conteúdo) à esquerda e o chat da Twitch à direita. player.plataforma: kick | twitch | loco | youtube. Em 'kick' e 'twitch', basta o 'canal' que o vídeo aparece no site. Na 'loco', o 'canal' gera o botão 'Assistir na Loco' (abre loco.com/streamers/CANAL); se a Loco der um endereço de incorporação (iframe), cole em 'embed' que o vídeo passa a aparecer no site. 'classificacao' 18 pede confirmação de idade antes de carregar a transmissão.",
     "player": { "plataforma": "kick", "canal": "rodriguinha", "embed": null, "link": null, "_leia": "Conta da Kick só pros reacts offline. Pra voltar pra Loco: plataforma 'loco' e canal 'brunarodrigues'." },
-    "chat": "brunarodrigues",
+    "chat": "20milflamenguinhos",
     "intro": "Sessões de react fora da live da Twitch, pra conteúdos que não podem passar lá. A transmissão fica aqui do lado do chat da Twitch, então dá pra comentar junto com a família como numa live normal.",
     "proxima": {
       "titulo": "Obsessão",
@@ -181,7 +181,7 @@
     },
     "comoFunciona": [
       "Na hora da sessão, a transmissão começa aqui no quadro grande (pela Kick, no canal rodriguinha).",
-      "O chat do lado é o chat da Twitch da Bruh. Entre com a sua conta da Twitch pra conversar.",
+      "O chat do lado é o chat temporário da Twitch (20milflamenguinhos). Entre com a sua conta da Twitch pra conversar.",
       "Se o chat não carregar ou não deixar entrar, abra em outra janela pelo botão “Chat em janela”.",
       "No celular, vire a tela pra ver a transmissão e o chat lado a lado."
     ]
