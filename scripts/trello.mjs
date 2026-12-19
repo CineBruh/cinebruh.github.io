@@ -345,7 +345,7 @@ export function buildCronograma(cards, works, idx, warn, horarioPadrao = '23h') 
       if (isOff) o.nota = `🎬 React Offline${d.hora ? ' · ' + horaLabel(d.hora) : ''}`;
       else if (c.desc.obs && items.length === 1) o.nota = c.desc.obs;
       day.itens.push(o);
-      if (!w && !/just chatting|jogo|game|irl|conversa/i.test(it.text)) warn(`Item do cronograma sem cartão de obra com esse nome: "${it.text}" (${c.name})`);
+      if (!w && !/\b(just chatting|jogos?|games?|irl|conversa|reacts?|youtube|testes?)\b/i.test(it.text)) warn(`Item do cronograma sem cartão de obra com esse nome: "${it.text}" (${c.name})`);
 
       // Off Live: a próxima sessão (a partir de 4h atrás) vira a "Próxima sessão" da aba Reacts Offline
       if (isOff) {
