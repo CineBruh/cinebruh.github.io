@@ -1,35 +1,10 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-19T19:38:27-03:00",
+  "atualizadoEm": "2026-12-20T00:01:09-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [
-    {
-      "data": "2026-12-19",
-      "itens": [
-        {
-          "titulo": "Just Chatting",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "The Promised Neverland",
-          "cat": "animes",
-          "lang": "leg",
-          "eps": "Ep 4 e 5",
-          "patrocinador": "HomemPassarod",
-          "status": "confirmado"
-        },
-        {
-          "titulo": "Eu Quero Comer seu Pâncreas",
-          "cat": "filmes",
-          "lang": "leg",
-          "eps": "Filme",
-          "patrocinador": "QTNecros",
-          "status": "confirmado"
-        }
-      ]
-    },
     {
       "data": "2026-12-20",
       "itens": [
@@ -112,6 +87,12 @@
       "status": "standby",
       "eps": "T2 Ep 1",
       "patrocinador": "Mateuz_Indisponivel"
+    },
+    {
+      "titulo": "Eu Quero Comer seu Pâncreas",
+      "cat": "filmes",
+      "lang": "leg",
+      "patrocinador": "QTNecros"
     },
     {
       "titulo": "Akira (1988)",
@@ -238,6 +219,13 @@
       "cat": "animes",
       "lang": "dub",
       "eps": "T1 Eps 3 ao 12",
+      "patrocinador": "HomemPassarod"
+    },
+    {
+      "titulo": "The Promised Neverland",
+      "cat": "animes",
+      "lang": "leg",
+      "eps": "T1 Eps 4 ao 7",
       "patrocinador": "HomemPassarod"
     },
     {
