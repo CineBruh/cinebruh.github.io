@@ -1,6 +1,10 @@
 /* ===== Cinebruh · subathon: aba ativada pelo cartão SUBATHON no Trello (cronograma.json) ou site.json =====
    Overlays (timer e metas) só são montadas quando a aba está aberta e devem ser sempre versões SOMENTE LEITURA. */
 const SB_CHANNEL = 'brunarodrigues';
+const SB_SEEN_KEY = 'bru-sb-seen';
+const sbId = (cfg, tr) => `${(tr && tr.inicio) || cfg.inicio || ''}|${cfg.titulo || ''}`;
+function sbIsSeen(cfg, tr){ try{ return localStorage.getItem(SB_SEEN_KEY) === sbId(cfg, tr); }catch(e){ return false; } }
+function sbMarkSeen(cfg, tr){ try{ localStorage.setItem(SB_SEEN_KEY, sbId(cfg, tr)); }catch(e){} }
 
 function sbData(){
   const cfg = (typeof SITE !== 'undefined' && SITE && SITE.subathon) || {};
@@ -65,7 +69,8 @@ function renderSubathon(){
   const box = document.getElementById('subathon-box');
   if(!box) return;
   const { estado, cfg, tr } = sbData();
-  if(typeof setNavVisible === 'function') setNavVisible('subathon', estado !== 'off', estado === 'ativo');
+  if(currentPage === 'subathon' && estado === 'ativo') sbMarkSeen(cfg, tr);
+  if(typeof setNavVisible === 'function') setNavVisible('subathon', estado !== 'off', estado === 'ativo' && !sbIsSeen(cfg, tr));
   renderHomeSubathonBanner(estado, cfg, tr);
 
   const titulo = cfg.titulo || 'Subathon da Bruh';
