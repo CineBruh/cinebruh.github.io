@@ -451,9 +451,16 @@ button.cm-space{font:inherit;text-align:left;cursor:pointer}
 .sb-chat{position:relative;min-height:360px;background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
 .sb-live iframe,.sb-chat iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .sb-widgets{display:grid;gap:var(--gap-grid);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.sb-frame{position:relative;min-height:180px;background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.sb-frame{position:relative;min-height:250px;background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .sb-frame-metas{min-height:420px}
 .sb-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.sb-timer-card{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s5);background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);padding:var(--s4) var(--s5);box-shadow:var(--shadow-sm)}
+.sb-timer-card .sb-frame-timer{flex:0 0 auto;width:min(100%,360px);height:250px;min-height:250px;background:transparent;border:0;border-radius:0;box-shadow:none}
+.sb-timer-info{flex:1 1 240px;display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+.sb-timer-info>div{display:flex;flex-direction:column;gap:2px}
+.sb-timer-info>div span{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:700}
+.sb-timer-info>div b{font-size:var(--fs-md);line-height:1.35}
+@media (max-width:600px){ .sb-timer-card{padding:var(--s3);gap:var(--s3)} .sb-timer-card .sb-frame-timer{height:235px;min-height:235px} }
 .sb-rates{display:grid;gap:var(--gap-grid);grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
 .sb-rate{display:flex;flex-direction:column;gap:var(--s1);background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);padding:var(--pad-card);box-shadow:var(--shadow-sm)}
 .sb-ric{font-size:var(--fs-2xl);line-height:1}

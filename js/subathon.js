@@ -94,6 +94,7 @@ function renderSubathon(){
 
   const badge = estado === 'ativo' ? '⏱️ Em andamento' : estado === 'breve' ? '⏳ Em breve' : '✅ Encerrada';
   const hasOv = estado === 'ativo' && (cfg.overlayTimer || cfg.overlayMetas);
+  const onlyTimer = estado === 'ativo' && cfg.overlayTimer && !cfg.overlayMetas;
 
   let metasHTML = '';
   if(trMetas){
@@ -114,11 +115,16 @@ function renderSubathon(){
       </div>`).join('')}</div>`;
   }
 
+  const infoItems = [
+    inicio ? `<div><span>📅 ${estado === 'breve' ? 'Início previsto' : 'Começou em'}</span><b>${esc(inicio)}</b></div>` : '',
+    obs ? `<div><span>ℹ️ Aviso</span><b>${esc(obs)}</b></div>` : '',
+  ].filter(Boolean).join('');
+
   box.innerHTML = `<div class="band">
     <div class="band-head"><h2>${esc(titulo)}</h2><span class="kicker">${badge}</span></div>
     ${subtitulo ? `<p class="band-sub">${esc(subtitulo)}</p>` : ''}
-    ${inicio && estado === 'breve' ? `<div class="setup-note">📅 <span><b>Início previsto:</b> ${esc(inicio)}</span></div>` : ''}
-    ${obs ? `<div class="setup-note">ℹ️ <span>${esc(obs)}</span></div>` : ''}
+    ${!onlyTimer && inicio ? `<div class="setup-note">📅 <span><b>${estado === 'breve' ? 'Início previsto:' : 'Começou em:'}</b> ${esc(inicio)}</span></div>` : ''}
+    ${!onlyTimer && obs ? `<div class="setup-note">ℹ️ <span>${esc(obs)}</span></div>` : ''}
     ${resumo && estado === 'encerrado' ? `<div class="mk-card" style="margin-bottom:var(--s5)"><h4>Resumo do evento</h4><p style="white-space:pre-line">${esc(resumo)}</p></div>` : ''}
 
     ${estado === 'ativo' ? `<div class="sb-stage">
@@ -126,11 +132,17 @@ function renderSubathon(){
       <aside class="sb-chat" id="sb-chat" aria-label="Chat da Twitch"></aside>
     </div>` : ''}
 
-    ${hasOv ? `<h3 class="mk-h">Placar ao vivo</h3>
-    <div class="sb-widgets">
+    ${hasOv ? `<h3 class="mk-h">Cronômetro ao vivo</h3>
+    ${onlyTimer ? `<div class="sb-timer-card">
+      <div class="sb-frame sb-frame-timer" id="sb-ov-timer"></div>
+      <div class="sb-timer-info">
+        <span class="mk-kicker">Sincronizado com a live</span>
+        ${infoItems || '<div><span>⏱️ Status</span><b>Tempo restante atualizado automaticamente</b></div>'}
+      </div>
+    </div>` : `<div class="sb-widgets">
       ${cfg.overlayTimer ? `<div class="sb-frame sb-frame-timer" id="sb-ov-timer"></div>` : ''}
       ${cfg.overlayMetas ? `<div class="sb-frame sb-frame-metas" id="sb-ov-metas"></div>` : ''}
-    </div>` : ''}
+    </div>`}` : ''}
 
     ${rates.length ? `<h3 class="mk-h">Quanto tempo cada apoio soma</h3>
     <div class="sb-rates">${rates.map(r => `<div class="sb-rate">
