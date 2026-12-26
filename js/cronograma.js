@@ -36,7 +36,8 @@ function crItem(it){
   const w = workFor(it.titulo);
   const cat = CR_CAT[it.cat] || CAT_LABEL[it.cat] || '';
   const meta = [cat, it.lang === 'dub' ? '🎙️ Dublado' : it.lang === 'leg' ? '💬 Legendado' : '', it.eps].filter(Boolean);
-  const title = w ? `<a href="${workHash(w)}">${esc(it.titulo)}</a>` : esc(it.titulo);
+  const playable = w && (typeof isPlayable === 'function' ? isPlayable(w) : true);
+  const title = playable ? `<a href="${workHash(w)}">${esc(it.titulo)}</a>` : esc(it.titulo);
   return `<div class="cr-it st-${esc(it.status||'confirmado')}">
     <div class="cr-it-top"><b class="cr-it-t">${title}</b>${it.status && it.status !== 'confirmado' ? `<span class="cr-tag">${st.ic} ${st.nome}</span>` : ''}</div>
     ${meta.length ? `<span class="cr-meta">${meta.map(esc).join(' · ')}</span>` : ''}

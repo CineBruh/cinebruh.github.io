@@ -6,6 +6,7 @@ let olTimer = null;
 const OL_AGE_KEY = 'bru-18ok';
 const OL_CHAT_KEY = 'bru-ol-chat';
 const OL_HOST = location.hostname;   // a Twitch exige o endereço do site em "parent"
+const olGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
 
 function olPlayerSrc(p){
   if(!p) return '';
@@ -66,7 +67,7 @@ function olCalendar(px, t){
   return `https://calendar.google.com/calendar/render?${q}`;
 }
 
-const olNeedsAge = () => { const px = olNext(); return !!(px && String(px.classificacao) === '18' && localStorage.getItem(OL_AGE_KEY) !== '1'); };
+const olNeedsAge = () => { const px = olNext(); return !!(px && String(px.classificacao) === '18' && olGet(OL_AGE_KEY) !== '1'); };
 
 /* ---------- conteúdo do quadro grande ---------- */
 function olPlayerInner(){
@@ -134,7 +135,7 @@ function renderOffline(site){
   const px = olNext(), t = olWhen(px);
   const link = olPlayerLink(OFF.player), pop = olChatPopout();
   const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
-  const chatOn = localStorage.getItem(OL_CHAT_KEY) !== '0';
+  const chatOn = olGet(OL_CHAT_KEY) !== '0';
   const nextCard = px ? `<div class="ol-next">
           <span class="mk-kicker">Próxima sessão</span>
           <h3 id="ol-next-t">${esc(px.titulo)}</h3>
@@ -196,14 +197,14 @@ function renderOffline(site){
     if(document.fullscreenElement) document.exitFullscreen();
     else (w.requestFullscreen || w.webkitRequestFullscreen).call(w);
   });
-  el.addEventListener('click', e=>{
-    if(!e.target.closest('#ol-age')) return;
-    try{ localStorage.setItem(OL_AGE_KEY, '1'); }catch(err){}
-    const pl = document.getElementById('ol-player'); delete pl.dataset.on; olMount();
-  });
-
   if(currentPage === 'offline') onRoute.offline();
 }
+
+document.getElementById('offline-box').addEventListener('click', e=>{
+  if(!e.target.closest('#ol-age')) return;
+  try{ localStorage.setItem(OL_AGE_KEY, '1'); }catch(err){}
+  const pl = document.getElementById('ol-player'); if(pl){ delete pl.dataset.on; olMount(); }
+});
 
 /* obras marcadas como Off Live (⌧) no Drive */
 function renderOfflineQueue(){

@@ -271,7 +271,8 @@ window.addEventListener('resize', syncCatBar);
 /* ---------- Link direto pra uma obra: #/catalogo/frieren (ou #/catalogo/frieren/2 = 2ª temporada, #/catalogo/frieren/2/5 = 2ª temporada, ep 5) ---------- */
 const slugify = s => String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function workHash(it, si, n){
-  return `#/catalogo/${it._slug}` + (si || n ? `/${(si||0)+1}` : '') + (n ? `/${n}` : '');
+  const hasN = n != null && n !== '';
+  return `#/catalogo/${it._slug}` + (si || hasN ? `/${(si||0)+1}` : '') + (hasN ? `/${n}` : '');
 }
 /* abre o player de fato (sem mexer no endereço) */
 function showWork(it, si, n){
@@ -291,13 +292,19 @@ onRoute.catalogo = rest=>{
   const slug = rest[0];
   if(!slug){ if(playerOpen()) closePlayer(); openKey = null; return; }
   const it = DATA.find(d=>d._slug===slug);
-  if(!it || !isPlayable(it)){ history.replaceState(null, '', '#/catalogo'); if(playerOpen()) closePlayer(); return; }
+  if(!it || !isPlayable(it)){
+    history.replaceState(null, '', '#/catalogo');
+    if(playerOpen()) closePlayer();
+    if(typeof toast === 'function') toast(it ? `<b>${esc(it.t)}</b> ainda não tem react disponível pra assistir.` : 'Obra não encontrada no catálogo.');
+    return;
+  }
   let si = rest[1] ? Math.max(0, (parseInt(rest[1],10)||1) - 1) : 0;
-  let n = rest[2] ? parseInt(rest[2],10) || null : null;
+  const rawN = rest[2] != null && rest[2] !== '' ? Number(rest[2]) : NaN;
+  let n = Number.isFinite(rawN) && rawN >= 0 ? rawN : null;
   /* sem episódio no endereço: volta de onde a pessoa parou (se já assistiu essa obra/temporada) */
   const p = typeof contGet === 'function' ? contGet(slug) : null;
-  if(p && !n && (!rest[1] || p.si === si)){ si = p.si; n = p.n; }
-  const key = slug + '/' + si;
+  if(p && n == null && (!rest[1] || p.si === si)){ si = p.si; n = p.n; }
+  const key = slug + '/' + si + '/' + (n ?? '');
   if(key===openKey && playerOpen()) return;
   showWork(it, si, n);
   openKey = key;
@@ -366,6 +373,7 @@ function bootCatalog(j){
     d._i = i;                                   // índice global estável, usado pelos cliques do player
     let s = slugify(d.t) || ('obra-'+i);
     if(seen[s]) s += '-' + d.cat;               // títulos repetidos em categorias diferentes
+    if(seen[s]){ let k = 2; while(seen[s + '-' + k]) k++; s += '-' + k; }   // colisão na mesma categoria
     seen[s] = true;
     d._slug = s;
   });

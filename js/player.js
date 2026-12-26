@@ -168,7 +168,7 @@ function playEp(idx){
   renderEps();
 }
 /* posição do episódio "n" na lista (ou o primeiro, se não achar) */
-const epIndex = (list, n) => { const i = n ? list.findIndex(e=>e.n===n) : -1; return i >= 0 ? i : 0; };
+const epIndex = (list, n) => { const i = n != null ? list.findIndex(e=>e.n===n) : -1; return i >= 0 ? i : 0; };
 function openEpisodes(title, episodes, folderUrl, slug, startN){
   const list = (episodes||[]).filter(e=>e && e.id);
   if(!list.length){ if(folderUrl) openPlayer(folderUrl, title); return; }

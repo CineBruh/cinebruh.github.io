@@ -413,7 +413,7 @@ function doneEps(it, s){
   if(!it) return new Set();
   const ok = list => new Set((list||[]).filter(e => !e.sr).map(e => e.n));
   if(it.seasons && it.seasons.length){
-    const ss = it.seasons.find(x => x.n === s) || (s === 1 && !it.seasons.some(x => x.n != null) ? it.seasons[0] : null);
+    const ss = it.seasons.find(x => x.n === s) || (!it.seasons.some(x => x.n != null) ? it.seasons[s - 1] : null);
     return ok(ss && ss.ep);
   }
   return s === 1 ? ok(it.episodes) : new Set();
@@ -422,7 +422,7 @@ function doneEps(it, s){
 function pagoAte(it, s){
   if(!it) return 0;
   if(it.seasons && it.seasons.length){
-    const ss = it.seasons.find(x => x.n === s) || (s === 1 && !it.seasons.some(x => x.n != null) ? it.seasons[0] : null);
+    const ss = it.seasons.find(x => x.n === s) || (!it.seasons.some(x => x.n != null) ? it.seasons[s - 1] : null);
     return (ss && ss.pg) || 0;
   }
   return s === 1 ? (it.pg || 0) : 0;
@@ -438,12 +438,12 @@ function nextEp(it){
   if(it.cat === 'filmes' || it.cat === 'vods') return null;
   if(it.seasons && it.seasons.length){
     const num = it.seasons.filter(x => x.n != null);
-    if(!num.length) return null;
-    const withEp = num.filter(x => (x.ep||[]).some(e => !e.sr));
-    if(!withEp.length) return pulaPagos(it, { s: num[0].n, ep: 1, last: null });
+    const list = num.length ? num : it.seasons.map((x, i) => ({ ...x, n: i + 1 }));
+    const withEp = list.filter(x => (x.ep||[]).some(e => !e.sr));
+    if(!withEp.length) return pulaPagos(it, { s: list[0].n, ep: 1, last: null });
     const cur = withEp[withEp.length - 1];
     const max = Math.max(...cur.ep.filter(e => !e.sr).map(e => e.n));
-    if(cur.s === 'g'){ const nxt = num.find(x => x.n > cur.n); return nxt ? pulaPagos(it, { s: nxt.n, ep: 1, last: null, fimT: cur.n }) : null; }
+    if(cur.s === 'g'){ const nxt = list.find(x => x.n > cur.n); return nxt ? pulaPagos(it, { s: nxt.n, ep: 1, last: null, fimT: cur.n }) : null; }
     return pulaPagos(it, { s: cur.n, ep: max + 1, last: max });
   }
   const eps = (it.episodes||[]).filter(e => !e.sr).map(e => e.n);
@@ -499,7 +499,9 @@ function calcDraw(){
   if(w && calc.tipo === 'eps'){
     const done = doneEps(w, calc.s), rep = [], pagos = [];
     const pg = pagoAte(w, calc.s);
-    for(let i = de; i <= ate; i++){ if(done.has(i)) rep.push(i); else if(i <= pg) pagos.push(i); }
+    for(const ep of done) if(ep >= de && ep <= ate) rep.push(ep);
+    const pgLim = Math.min(ate, pg);
+    for(let i = de; i <= pgLim; i++) if(!done.has(i)) pagos.push(i);
     const nx = nextEp(w);
     const pagoTxt = nx && nx.pago ? ` Até o ep ${nx.pago} já está patrocinado.` : '';
     const nxBtn = nx ? ` <button class="calc-link" type="button" data-next>Começar do ep ${nx.ep}${nx.s !== calc.s ? ` da T${nx.s}` : ''}</button>` : '';
