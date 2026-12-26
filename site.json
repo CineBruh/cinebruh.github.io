@@ -191,10 +191,10 @@
     "_leia": "estado: 'auto' (segue o cartão SUBATHON no Trello via cronograma.json) | 'off' | 'breve' | 'ativo' | 'encerrado'. overlayTimer e overlayMetas: URLs das overlays SOMENTE LEITURA do StreamElements (nunca a overlay original da live).",
     "estado": "auto",
     "titulo": "Subathon da Bruh",
-    "subtitulo": "Lives sem parar enquanto o cronômetro não zerar! Cada apoio soma tempo no relógio e libera metas especiais.",
+    "subtitulo": "Subathon em formato pausado: o cronômetro só corre enquanto a Bruh está ao vivo. Quando a live fecha, o tempo congela e retoma na próxima transmissão!",
     "inicio": null,
     "resumo": null,
-    "overlayTimer": null,
+    "overlayTimer": "https://streamelements.com/overlay/6b2f691088e343eaea4978fc/3LFwNHalBiBTH0OpaMwklCOIIuEIz7NkeNqQd47XDSG7XSXK",
     "overlayMetas": null,
     "quantoVale": [
       { "icone": "💜", "acao": "Sub Tier 1 / Prime", "tempo": "+5 min" },
@@ -204,20 +204,11 @@
       { "icone": "💎", "acao": "A cada 100 bits", "tempo": "+6 min" },
       { "icone": "💸", "acao": "A cada R$ 5 no Pix / LivePix", "tempo": "+7 min" }
     ],
-    "metas": [
-      { "valor": 500,  "titulo": "IRL no Restaurante",       "horas": 12 },
-      { "valor": 1000, "titulo": "Jogar VISAGE de Cosplay",  "horas": 12 },
-      { "valor": 1500, "titulo": "IRL no Piquenique",        "horas": 12 },
-      { "valor": 2000, "titulo": "Montar Quebra-Cabeças",    "horas": 12 },
-      { "valor": 2500, "titulo": "Live de 24 Horas",         "horas": 12 },
-      { "valor": 3000, "titulo": "IRL na Praia",             "horas": 12 },
-      { "valor": 3500, "titulo": "IRL Fazendo Tatuagem",     "horas": 12 },
-      { "valor": 4000, "titulo": "Maratona de Jogos Ruins",  "horas": 12 }
-    ],
+    "metas": [],
     "regras": [
-      "O cronômetro só para quando chegar a zero ou no limite combinado pela Bruna.",
-      "Cada meta batida libera o desafio correspondente e soma horas extras no cronômetro.",
-      "Doações pelo LivePix e subs/bits na Twitch contam automaticamente."
+      "O cronômetro só corre enquanto a Bruh está ao vivo — quando ela fecha a live, o tempo congela e continua na próxima transmissão.",
+      "A Subathon só termina quando o cronômetro zerar (ou no limite combinado pela Bruna).",
+      "Subs, bits na Twitch, subs na Kick e doações pelo Pix / LivePix somam tempo conforme a tabela acima."
     ]
   },
 

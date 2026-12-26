@@ -55,9 +55,9 @@ function renderHomeSubathonBanner(estado, cfg, tr){
   const live = estado === 'ativo';
   const inicio = (tr && tr.inicio) || cfg.inicio || '';
   box.innerHTML = `<a class="sb-banner${live ? ' live' : ''}" href="#/subathon" data-nav="subathon">
-    <span class="sb-dot">${live ? '🔴 AO VIVO' : '⏳ EM BREVE'}</span>
+    <span class="sb-dot">${live ? '⏱️ EM ANDAMENTO' : '⏳ EM BREVE'}</span>
     <b>${esc(cfg.titulo || 'Subathon da Bruh')}</b>
-    <span>${live ? 'Acompanhe o cronômetro, as metas e quanto tempo cada apoio soma →' : (inicio ? `Começa: ${esc(inicio)} · veja as metas e regras →` : 'Veja a tabela de tempos, metas e regras →')}</span>
+    <span>${live ? 'Acompanhe a live, a tabela de tempos e as regras →' : (inicio ? `Começa: ${esc(inicio)} · veja a tabela de tempos e regras →` : 'Veja a tabela de tempos e regras →')}</span>
   </a>`;
 }
 
@@ -92,7 +92,7 @@ function renderSubathon(){
     return;
   }
 
-  const badge = estado === 'ativo' ? '🔴 Ao vivo' : estado === 'breve' ? '⏳ Em breve' : '✅ Encerrada';
+  const badge = estado === 'ativo' ? '⏱️ Em andamento' : estado === 'breve' ? '⏳ Em breve' : '✅ Encerrada';
   const hasOv = estado === 'ativo' && (cfg.overlayTimer || cfg.overlayMetas);
 
   let metasHTML = '';
