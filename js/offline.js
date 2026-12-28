@@ -128,7 +128,7 @@ function olUnmount(){
 function setCinema(on){
   document.body.classList.toggle('ol-cinema', on);
   const b = document.getElementById('ol-cinema');
-  if(b){ b.classList.toggle('active', on); b.querySelector('span').textContent = on ? 'Sair do modo cinema' : 'Modo cinema'; }
+  if(b){ b.classList.toggle('active', on); b.querySelector('span').textContent = on ? 'Sair do cinema' : 'Cinema'; }
 }
 function setChat(on){
   const w = document.getElementById('ol-wrap'); if(!w) return;
@@ -195,16 +195,23 @@ function renderOffline(site){
     <div class="ol${chatOn ? '' : ' no-chat'}" id="ol-wrap">
       <div class="ol-player" id="ol-player"></div>
       <aside class="ol-chat" id="ol-chat" aria-label="Chat da ${chatNome}"></aside>
-      <div class="ol-bar">
-        <button class="ol-btn" type="button" id="ol-cinema" title="Esconde o menu do site"><b>🎞️</b><span>Modo cinema</span></button>
-        ${canFs ? `<button class="ol-btn" type="button" id="ol-fs" title="Transmissão e chat em tela cheia"><b>⛶</b><span>Tela cheia</span></button>` : ''}
-        <button class="ol-btn${chatOn ? '' : ' active'}" type="button" id="ol-chatbtn"><b>💬</b><span>${chatOn ? 'Esconder chat' : 'Mostrar chat'}</span></button>
-        ${OFF.chat && OFF.chatKick ? `<div class="ol-chatsw" role="group" aria-label="Escolher chat">
-          <button class="ol-btn${chatPlat === 'twitch' ? ' active' : ''}" type="button" data-chat-plat="twitch">Twitch</button>
-          <button class="ol-btn${chatPlat === 'kick' ? ' active' : ''}" type="button" data-chat-plat="kick">Kick</button>
-        </div>` : ''}
-        ${pop ? `<a class="ol-btn" id="ol-chatpop" href="${pop}" target="_blank" rel="noopener" title="Abre o chat da ${chatNome} numa janela separada"><b>↗</b><span>Chat em janela</span></a>` : ''}
-        ${link ? `<a class="ol-btn" href="${escUrl(link)}" target="_blank" rel="noopener"><b>↗</b><span>Abrir na ${esc(olPlatName(OFF.player))}</span></a>` : ''}
+      <div class="ol-bar live-bar">
+        <div class="live-grp">
+          ${OFF.chat && OFF.chatKick ? `<div class="sb-sw-grp">
+            <span class="hx-bar-lbl">Chat</span>
+            <div class="ol-chatsw" role="group" aria-label="Escolher chat">
+              <button class="ol-btn${chatPlat === 'twitch' ? ' active' : ''}" type="button" data-chat-plat="twitch">Twitch</button>
+              <button class="ol-btn${chatPlat === 'kick' ? ' active' : ''}" type="button" data-chat-plat="kick">Kick</button>
+            </div>
+          </div>` : ''}
+          ${link ? `<a class="ol-btn" href="${escUrl(link)}" target="_blank" rel="noopener" title="Abrir transmissão na ${esc(olPlatName(OFF.player))}"><b>↗</b><span>${esc(olPlatName(OFF.player))}</span></a>` : ''}
+        </div>
+        <div class="live-grp live-grp-end">
+          <button class="ol-btn" type="button" id="ol-cinema" title="Esconde o menu do site"><b>🎞️</b><span>Cinema</span></button>
+          ${canFs ? `<button class="ol-btn" type="button" id="ol-fs" title="Transmissão e chat em tela cheia"><b>⛶</b><span>Tela cheia</span></button>` : ''}
+          <button class="ol-btn${chatOn ? '' : ' active'}" type="button" id="ol-chatbtn"><b>💬</b><span>${chatOn ? 'Esconder chat' : 'Mostrar chat'}</span></button>
+          ${pop ? `<a class="ol-btn" id="ol-chatpop" href="${pop}" target="_blank" rel="noopener" title="Abre o chat da ${chatNome} numa janela separada"><b>↗</b><span>Chat</span></a>` : ''}
+        </div>
       </div>
     </div>
 

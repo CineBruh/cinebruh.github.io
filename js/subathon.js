@@ -2,6 +2,7 @@
    Overlays (timer e metas) só são montadas quando a aba está aberta e devem ser sempre versões SOMENTE LEITURA. */
 const SB_CHANNEL = 'brunarodrigues';
 const SB_SEEN_KEY = 'bru-sb-seen';
+const SB_CHAT_KEY = 'bru-sb-chat';
 const SB_PLAYER_PLAT_KEY = 'bru-sb-player-plat';
 const SB_CHAT_PLAT_KEY = 'bru-sb-chat-plat';
 const sbId = (cfg, tr) => `${(tr && tr.inicio) || cfg.inicio || ''}|${cfg.titulo || ''}`;
@@ -68,11 +69,26 @@ function sbMount(){
   }
 }
 
+function sbSetCinema(on){
+  document.body.classList.toggle('sb-cinema', on);
+  const b = document.getElementById('sb-cinema');
+  if(b){ b.classList.toggle('active', on); b.querySelector('span').textContent = on ? 'Sair do cinema' : 'Cinema'; }
+}
+function sbSetChat(on){
+  const w = document.getElementById('sb-wrap'); if(!w) return;
+  w.classList.toggle('no-chat', !on);
+  const b = document.getElementById('sb-chatbtn');
+  if(b){ b.classList.toggle('active', !on); b.querySelector('span').textContent = on ? 'Esconder chat' : 'Mostrar chat'; }
+  try{ localStorage.setItem(SB_CHAT_KEY, on ? '1' : '0'); }catch(e){}
+}
+
 function sbUnmount(){
   ['sb-live', 'sb-chat', 'sb-ov-timer', 'sb-ov-metas'].forEach(id => {
     const el = document.getElementById(id);
     if(el){ el.innerHTML = ''; delete el.dataset.on; }
   });
+  sbSetCinema(false);
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
 }
 
 function renderHomeSubathonBanner(estado, cfg, tr){
@@ -150,6 +166,8 @@ function renderSubathon(){
 
   const plPlat = sbPlat(SB_PLAYER_PLAT_KEY), chPlat = sbPlat(SB_CHAT_PLAT_KEY);
   const chNome = chPlat === 'kick' ? 'Kick' : 'Twitch';
+  const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const chatOn = sbGet(SB_CHAT_KEY) !== '0';
 
   box.innerHTML = `<div class="band">
     <div class="band-head"><h2>${esc(titulo)}</h2><span class="kicker">${badge}</span></div>
@@ -158,26 +176,35 @@ function renderSubathon(){
     ${!onlyTimer && obs ? `<div class="setup-note">ℹ️ <span>${esc(obs)}</span></div>` : ''}
     ${resumo && estado === 'encerrado' ? `<div class="mk-card" style="margin-bottom:var(--s5)"><h4>Resumo do evento</h4><p style="white-space:pre-line">${esc(resumo)}</p></div>` : ''}
 
-    ${estado === 'ativo' ? `<div class="sb-stage">
-      <div class="sb-live" id="sb-live"></div>
-      <aside class="sb-chat" id="sb-chat" aria-label="Chat da ${chNome}"></aside>
-    </div>
-    <div class="sb-bar">
-      <div class="sb-sw-grp">
-        <span class="hx-bar-lbl">Player</span>
-        <div class="ol-chatsw" role="group" aria-label="Escolher player da live">
-          <button class="ol-btn${plPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-player="twitch">Twitch</button>
-          <button class="ol-btn${plPlat === 'kick' ? ' active' : ''}" type="button" data-sb-player="kick">Kick</button>
+    ${estado === 'ativo' ? `<div class="sb-wrap${chatOn ? '' : ' no-chat'}" id="sb-wrap">
+      <div class="sb-stage">
+        <div class="sb-live" id="sb-live"></div>
+        <aside class="sb-chat" id="sb-chat" aria-label="Chat da ${chNome}"></aside>
+      </div>
+      <div class="sb-bar live-bar">
+        <div class="live-grp">
+          <div class="sb-sw-grp">
+            <span class="hx-bar-lbl">Player</span>
+            <div class="ol-chatsw" role="group" aria-label="Escolher player da live">
+              <button class="ol-btn${plPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-player="twitch">Twitch</button>
+              <button class="ol-btn${plPlat === 'kick' ? ' active' : ''}" type="button" data-sb-player="kick">Kick</button>
+            </div>
+          </div>
+          <div class="sb-sw-grp">
+            <span class="hx-bar-lbl">Chat</span>
+            <div class="ol-chatsw" role="group" aria-label="Escolher chat">
+              <button class="ol-btn${chPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-chat="twitch">Twitch</button>
+              <button class="ol-btn${chPlat === 'kick' ? ' active' : ''}" type="button" data-sb-chat="kick">Kick</button>
+            </div>
+          </div>
+        </div>
+        <div class="live-grp live-grp-end">
+          <button class="ol-btn" type="button" id="sb-cinema" title="Esconde o menu do site"><b>🎞️</b><span>Cinema</span></button>
+          ${canFs ? `<button class="ol-btn" type="button" id="sb-fs" title="Live e chat em tela cheia"><b>⛶</b><span>Tela cheia</span></button>` : ''}
+          <button class="ol-btn${chatOn ? '' : ' active'}" type="button" id="sb-chatbtn"><b>💬</b><span>${chatOn ? 'Esconder chat' : 'Mostrar chat'}</span></button>
+          <a class="ol-btn" id="sb-chatpop" href="${sbChatPopout(chPlat)}" target="_blank" rel="noopener" title="Abre o chat da ${chNome} numa janela separada"><b>↗</b><span>Chat</span></a>
         </div>
       </div>
-      <div class="sb-sw-grp">
-        <span class="hx-bar-lbl">Chat</span>
-        <div class="ol-chatsw" role="group" aria-label="Escolher chat">
-          <button class="ol-btn${chPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-chat="twitch">Twitch</button>
-          <button class="ol-btn${chPlat === 'kick' ? ' active' : ''}" type="button" data-sb-chat="kick">Kick</button>
-        </div>
-      </div>
-      <a class="ol-btn" id="sb-chatpop" href="${sbChatPopout(chPlat)}" target="_blank" rel="noopener" title="Abre o chat da ${chNome} numa janela separada"><b>↗</b><span>Chat em janela</span></a>
     </div>` : ''}
 
     ${hasOv ? `<h3 class="mk-h">Cronômetro ao vivo</h3>
@@ -219,6 +246,14 @@ function renderSubathon(){
 
 document.getElementById('subathon-box').addEventListener('click', e => {
   const host = location.hostname;
+  if(e.target.closest('#sb-cinema')){ sbSetCinema(!document.body.classList.contains('sb-cinema')); return; }
+  if(e.target.closest('#sb-chatbtn')){ const w = document.getElementById('sb-wrap'); if(w) sbSetChat(w.classList.contains('no-chat')); return; }
+  if(e.target.closest('#sb-fs')){
+    const w = document.getElementById('sb-wrap');
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(w && (w.requestFullscreen || w.webkitRequestFullscreen)) (w.requestFullscreen || w.webkitRequestFullscreen).call(w);
+    return;
+  }
   const plBtn = e.target.closest('[data-sb-player]');
   if(plBtn){
     const plat = plBtn.dataset.sbPlayer === 'kick' ? 'kick' : 'twitch';
@@ -259,6 +294,8 @@ new MutationObserver(()=>{
     ch.innerHTML = `<iframe src="${sbChatSrc('twitch', location.hostname)}" title="Chat da Twitch"></iframe>`;
   }
 }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && document.body.classList.contains('sb-cinema') && !document.fullscreenElement) sbSetCinema(false); });
 
 onRoute.subathon = () => { if(typeof SITE !== 'undefined' && SITE) renderSubathon(); sbMount(); };
 onLeave.push(sbUnmount);
