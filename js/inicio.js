@@ -87,6 +87,11 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(nomeSobreBa
 /* ---------- Início: live aqui mesmo, próxima live (do cronograma) e favoritas da Bruh (nota 10) ----------
    Chamada de novo quando o catálogo e o cronograma terminam de carregar. */
 const HX_CHANNEL = 'brunarodrigues';
+const HX_PLAT_KEY = 'bru-hx-plat';
+const hxPlat = () => { try{ return localStorage.getItem(HX_PLAT_KEY) === 'kick' ? 'kick' : 'twitch'; }catch(e){ return 'twitch'; } };
+const hxPlayerSrc = plat => plat === 'kick'
+  ? `https://player.kick.com/${HX_CHANNEL}?autoplay=true`
+  : `https://player.twitch.tv/?channel=${HX_CHANNEL}&parent=${location.hostname}&autoplay=true`;
 function hxNextLive(){
   if(typeof CRONO === 'undefined' || !CRONO) return null;
   const today = brToday();
@@ -103,9 +108,19 @@ function renderHomeExtra(){
   const el = document.getElementById('home-extra'); if(!el) return;
   const favs = DATA_READY ? DATA.filter(d => d.nota >= 10 && d.cat !== 'vods').sort((a,b) => a.t.localeCompare(b.t, 'pt')) : [];
   const nx = hxNextLive();
+  const plat = hxPlat();
   el.innerHTML = `
     <div class="hx-live">
-      <div class="hx-player" id="hx-player">${hxPlayButton()}</div>
+      <div class="hx-player-col">
+        <div class="hx-player${plat === 'kick' ? ' is-kick' : ''}" id="hx-player">${hxPlayButton(plat)}</div>
+        <div class="hx-bar">
+          <span class="hx-bar-lbl">Assistir na</span>
+          <div class="ol-chatsw" role="group" aria-label="Escolher plataforma da live">
+            <button class="ol-btn${plat === 'twitch' ? ' active' : ''}" type="button" data-hx-plat="twitch">Twitch</button>
+            <button class="ol-btn${plat === 'kick' ? ' active' : ''}" type="button" data-hx-plat="kick">Kick</button>
+          </div>
+        </div>
+      </div>
       <div class="hx-next">
         <span class="mk-kicker">Próxima live${nx && nx.exemplo ? ' <span class="mk-ex">exemplo</span>' : ''}</span>
         ${nx ? `<h3>${esc(nx.label)}</h3><ul>${nx.itens.map(i => `<li>${esc(i.titulo)}${i.eps ? ` · ${esc(i.eps)}` : ''}</li>`).join('')}</ul>`
@@ -121,12 +136,29 @@ function renderHomeExtra(){
     </div>` : ''}`;
   renderContinue();
 }
-const hxPlayButton = () => `<button class="hx-play" type="button" id="hx-play"><span>▶</span><b>Assistir a live aqui</b><small>Twitch · só carrega quando você clicar</small></button>`;
+const hxPlayButton = (plat = hxPlat()) => `<button class="hx-play" type="button" id="hx-play"><span>▶</span><b>Assistir a live aqui</b><small>${plat === 'kick' ? 'Kick · sem anúncios · só carrega quando você clicar' : 'Twitch · só carrega quando você clicar'}</small></button>`;
 
 document.getElementById('home').addEventListener('click', e => {
+  const sw = e.target.closest('[data-hx-plat]');
+  if(sw){
+    const plat = sw.dataset.hxPlat === 'kick' ? 'kick' : 'twitch';
+    try{ localStorage.setItem(HX_PLAT_KEY, plat); }catch(err){}
+    document.querySelectorAll('[data-hx-plat]').forEach(b => b.classList.toggle('active', b.dataset.hxPlat === plat));
+    const p = document.getElementById('hx-player');
+    if(p){
+      p.classList.toggle('is-kick', plat === 'kick');
+      if(p.dataset.on){
+        p.innerHTML = `<iframe src="${hxPlayerSrc(plat)}" title="Live da Bruna na ${plat === 'kick' ? 'Kick' : 'Twitch'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      } else {
+        p.innerHTML = hxPlayButton(plat);
+      }
+    }
+    return;
+  }
   if(!e.target.closest('#hx-play')) return;
+  const plat = hxPlat();
   const p = document.getElementById('hx-player');
-  p.innerHTML = `<iframe src="https://player.twitch.tv/?channel=${HX_CHANNEL}&parent=${location.hostname}&autoplay=true" title="Live da Bruna na Twitch" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  p.innerHTML = `<iframe src="${hxPlayerSrc(plat)}" title="Live da Bruna na ${plat === 'kick' ? 'Kick' : 'Twitch'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   p.dataset.on = '1';
 });
 /* saiu da Início: para a live */

@@ -2,8 +2,24 @@
    Overlays (timer e metas) só são montadas quando a aba está aberta e devem ser sempre versões SOMENTE LEITURA. */
 const SB_CHANNEL = 'brunarodrigues';
 const SB_SEEN_KEY = 'bru-sb-seen';
+const SB_PLAYER_PLAT_KEY = 'bru-sb-player-plat';
+const SB_CHAT_PLAT_KEY = 'bru-sb-chat-plat';
 const sbId = (cfg, tr) => `${(tr && tr.inicio) || cfg.inicio || ''}|${cfg.titulo || ''}`;
-function sbIsSeen(cfg, tr){ try{ return localStorage.getItem(SB_SEEN_KEY) === sbId(cfg, tr); }catch(e){ return false; } }
+const sbGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
+const sbPlat = k => sbGet(k) === 'kick' ? 'kick' : 'twitch';
+const sbPlayerSrc = (plat, host) => plat === 'kick'
+  ? `https://player.kick.com/${SB_CHANNEL}?autoplay=true`
+  : (host ? `https://player.twitch.tv/?channel=${SB_CHANNEL}&parent=${host}&autoplay=true` : '');
+const sbChatSrc = (plat, host) => {
+  if(plat === 'kick') return `https://kick.com/popout/${SB_CHANNEL}/chat`;
+  if(!host) return '';
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark' ? '&darkpopout' : '';
+  return `https://www.twitch.tv/embed/${SB_CHANNEL}/chat?parent=${host}${dark}`;
+};
+const sbChatPopout = plat => plat === 'kick'
+  ? `https://kick.com/popout/${SB_CHANNEL}/chat`
+  : `https://www.twitch.tv/popout/${SB_CHANNEL}/chat?popout=`;
+function sbIsSeen(cfg, tr){ return sbGet(SB_SEEN_KEY) === sbId(cfg, tr); }
 function sbMarkSeen(cfg, tr){ try{ localStorage.setItem(SB_SEEN_KEY, sbId(cfg, tr)); }catch(e){} }
 
 function sbData(){
@@ -24,14 +40,21 @@ function sbMount(){
   const host = location.hostname;
   const pl = document.getElementById('sb-live');
   if(pl && !pl.dataset.on && host){
-    pl.innerHTML = `<iframe src="https://player.twitch.tv/?channel=${SB_CHANNEL}&parent=${host}&autoplay=true" title="Subathon da Bruna na Twitch" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    pl.dataset.on = '1';
+    const plat = sbPlat(SB_PLAYER_PLAT_KEY);
+    const src = sbPlayerSrc(plat, host);
+    if(src){
+      pl.innerHTML = `<iframe src="${src}" title="Subathon da Bruna na ${plat === 'kick' ? 'Kick' : 'Twitch'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      pl.dataset.on = '1';
+    }
   }
   const ch = document.getElementById('sb-chat');
   if(ch && !ch.dataset.on && host){
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark' ? '&darkpopout' : '';
-    ch.innerHTML = `<iframe src="https://www.twitch.tv/embed/${SB_CHANNEL}/chat?parent=${host}${dark}" title="Chat da Twitch"></iframe>`;
-    ch.dataset.on = '1';
+    const plat = sbPlat(SB_CHAT_PLAT_KEY);
+    const src = sbChatSrc(plat, host);
+    if(src){
+      ch.innerHTML = `<iframe src="${src}" title="Chat da ${plat === 'kick' ? 'Kick' : 'Twitch'}"></iframe>`;
+      ch.dataset.on = '1';
+    }
   }
   const tm = document.getElementById('sb-ov-timer');
   if(tm && !tm.dataset.on && cfg.overlayTimer){
@@ -125,6 +148,9 @@ function renderSubathon(){
     obs ? `<div><span>ℹ️ Aviso</span><b>${esc(obs)}</b></div>` : '',
   ].filter(Boolean).join('');
 
+  const plPlat = sbPlat(SB_PLAYER_PLAT_KEY), chPlat = sbPlat(SB_CHAT_PLAT_KEY);
+  const chNome = chPlat === 'kick' ? 'Kick' : 'Twitch';
+
   box.innerHTML = `<div class="band">
     <div class="band-head"><h2>${esc(titulo)}</h2><span class="kicker">${badge}</span></div>
     ${subtitulo ? `<p class="band-sub">${esc(subtitulo)}</p>` : ''}
@@ -134,7 +160,24 @@ function renderSubathon(){
 
     ${estado === 'ativo' ? `<div class="sb-stage">
       <div class="sb-live" id="sb-live"></div>
-      <aside class="sb-chat" id="sb-chat" aria-label="Chat da Twitch"></aside>
+      <aside class="sb-chat" id="sb-chat" aria-label="Chat da ${chNome}"></aside>
+    </div>
+    <div class="sb-bar">
+      <div class="sb-sw-grp">
+        <span class="hx-bar-lbl">Player</span>
+        <div class="ol-chatsw" role="group" aria-label="Escolher player da live">
+          <button class="ol-btn${plPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-player="twitch">Twitch</button>
+          <button class="ol-btn${plPlat === 'kick' ? ' active' : ''}" type="button" data-sb-player="kick">Kick</button>
+        </div>
+      </div>
+      <div class="sb-sw-grp">
+        <span class="hx-bar-lbl">Chat</span>
+        <div class="ol-chatsw" role="group" aria-label="Escolher chat">
+          <button class="ol-btn${chPlat === 'twitch' ? ' active' : ''}" type="button" data-sb-chat="twitch">Twitch</button>
+          <button class="ol-btn${chPlat === 'kick' ? ' active' : ''}" type="button" data-sb-chat="kick">Kick</button>
+        </div>
+      </div>
+      <a class="ol-btn" id="sb-chatpop" href="${sbChatPopout(chPlat)}" target="_blank" rel="noopener" title="Abre o chat da ${chNome} numa janela separada"><b>↗</b><span>Chat em janela</span></a>
     </div>` : ''}
 
     ${hasOv ? `<h3 class="mk-h">Cronômetro ao vivo</h3>
@@ -173,6 +216,49 @@ function renderSubathon(){
 
   if(currentPage === 'subathon') sbMount();
 }
+
+document.getElementById('subathon-box').addEventListener('click', e => {
+  const host = location.hostname;
+  const plBtn = e.target.closest('[data-sb-player]');
+  if(plBtn){
+    const plat = plBtn.dataset.sbPlayer === 'kick' ? 'kick' : 'twitch';
+    try{ localStorage.setItem(SB_PLAYER_PLAT_KEY, plat); }catch(err){}
+    document.querySelectorAll('[data-sb-player]').forEach(b => b.classList.toggle('active', b.dataset.sbPlayer === plat));
+    const pl = document.getElementById('sb-live');
+    if(pl && pl.dataset.on){
+      const src = sbPlayerSrc(plat, host);
+      if(src) pl.innerHTML = `<iframe src="${src}" title="Subathon da Bruna na ${plat === 'kick' ? 'Kick' : 'Twitch'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    }
+    return;
+  }
+  const chBtn = e.target.closest('[data-sb-chat]');
+  if(chBtn){
+    const plat = chBtn.dataset.sbChat === 'kick' ? 'kick' : 'twitch';
+    try{ localStorage.setItem(SB_CHAT_PLAT_KEY, plat); }catch(err){}
+    document.querySelectorAll('[data-sb-chat]').forEach(b => b.classList.toggle('active', b.dataset.sbChat === plat));
+    const ch = document.getElementById('sb-chat');
+    if(ch){
+      ch.setAttribute('aria-label', plat === 'kick' ? 'Chat da Kick' : 'Chat da Twitch');
+      if(ch.dataset.on){
+        const src = sbChatSrc(plat, host);
+        if(src) ch.innerHTML = `<iframe src="${src}" title="Chat da ${plat === 'kick' ? 'Kick' : 'Twitch'}"></iframe>`;
+      }
+    }
+    const pop = document.getElementById('sb-chatpop');
+    if(pop){
+      pop.href = sbChatPopout(plat);
+      pop.title = `Abre o chat da ${plat === 'kick' ? 'Kick' : 'Twitch'} numa janela separada`;
+    }
+  }
+});
+
+/* trocou o tema: recarrega o chat da Twitch da Subathon no tema certo */
+new MutationObserver(()=>{
+  const ch = document.getElementById('sb-chat');
+  if(ch && ch.dataset.on && sbPlat(SB_CHAT_PLAT_KEY) === 'twitch' && location.hostname){
+    ch.innerHTML = `<iframe src="${sbChatSrc('twitch', location.hostname)}" title="Chat da Twitch"></iframe>`;
+  }
+}).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 
 onRoute.subathon = () => { if(typeof SITE !== 'undefined' && SITE) renderSubathon(); sbMount(); };
 onLeave.push(sbUnmount);

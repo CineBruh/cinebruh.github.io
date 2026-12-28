@@ -228,10 +228,15 @@ a.tl-item{cursor:pointer}
 /* Início: live aqui + próxima live + favoritas */
 .hx-live{display:grid;gap:var(--gap-grid);grid-template-columns:minmax(0,1fr);margin:var(--s5) 0 var(--s2)}
 @media (min-width:1000px){ .hx-live{grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr)} }
+.hx-player-col{display:flex;flex-direction:column;gap:var(--s2);min-width:0}
 .hx-player{position:relative;aspect-ratio:16/9;overflow:hidden;border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);background:radial-gradient(circle at 30% 20%,#9146FF,#1a0f2e 75%)}
+.hx-player.is-kick{background:radial-gradient(circle at 30% 20%,#53FC18,#0b160a 75%)}
 .hx-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hx-play{position:absolute;inset:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);background:none;border:0;color:#fff;font:inherit;cursor:pointer}
 .hx-play span{width:64px;height:64px;display:flex;align-items:center;justify-content:center;padding-left:5px;border-radius:50%;background:#fff;color:#9146FF;font-size:26px;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .15s}
+.hx-player.is-kick .hx-play span{color:#0b0710}
+.hx-bar{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.hx-bar-lbl{font-size:var(--fs-xs);font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .hx-play:hover span{transform:scale(1.08)}
 .hx-play b{font-family:var(--display);font-size:clamp(18px,2.6vw,24px);text-transform:uppercase}
 .hx-play small{font-size:var(--fs-xs);opacity:.8}
@@ -266,8 +271,14 @@ a.tl-item{cursor:pointer}
 .ol-chatsw{display:inline-flex;align-items:center;gap:2px;flex:none;padding:2px;background:var(--paper);border:2px solid var(--border);border-radius:var(--r-pill)}
 .ol-chatsw .ol-btn{min-height:30px;padding:0 var(--s3);border:0;background:transparent;box-shadow:none}
 .ol-chatsw .ol-btn:hover{transform:none;box-shadow:none}
-.ol-chatsw .ol-btn[data-chat-plat="twitch"].active{background:#9146FF;color:#fff}
-.ol-chatsw .ol-btn[data-chat-plat="kick"].active{background:#53FC18;color:#0b0710}
+.ol-chatsw .ol-btn[data-chat-plat="twitch"].active,
+.ol-chatsw .ol-btn[data-hx-plat="twitch"].active,
+.ol-chatsw .ol-btn[data-sb-player="twitch"].active,
+.ol-chatsw .ol-btn[data-sb-chat="twitch"].active{background:#9146FF;color:#fff}
+.ol-chatsw .ol-btn[data-chat-plat="kick"].active,
+.ol-chatsw .ol-btn[data-hx-plat="kick"].active,
+.ol-chatsw .ol-btn[data-sb-player="kick"].active,
+.ol-chatsw .ol-btn[data-sb-chat="kick"].active{background:#53FC18;color:#0b0710}
 .ol.no-chat{grid-template-rows:auto auto;height:auto}
 .ol.no-chat .ol-chat{display:none}
 
@@ -455,6 +466,8 @@ button.cm-space{font:inherit;text-align:left;cursor:pointer}
 .sb-live{position:relative;aspect-ratio:16/9;background:#0b0710;border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
 .sb-chat{position:relative;min-height:360px;background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
 .sb-live iframe,.sb-chat iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.sb-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-top:var(--s3)}
+.sb-sw-grp{display:inline-flex;align-items:center;gap:var(--s2)}
 .sb-widgets{display:grid;gap:var(--gap-grid);grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .sb-frame{position:relative;min-height:250px;background:var(--paper);border:3px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden}
 .sb-frame-metas{min-height:420px}
