@@ -15,7 +15,7 @@ const MK_NETS = [
   { id:'kick',      nome:'Kick',      url:'https://kick.com/brunarodrigues', base:'seguidores', stats:[
       'seguidores', 'mediaViewers', 'picoHistorico', 'horasTotais' ]},
   { id:'discord',   nome:'Discord',   url:'https://discord.gg/MUs6NbZJ3r', base:'membros', stats:[
-      'membros' ]},
+      'membros', 'visitantesSemanais', ['retencaoSemanal','%'] ]},
 ];
 
 /* textos fixos da aba, nas duas línguas */
@@ -24,7 +24,7 @@ const MK_TXT = {
     seguidores:'Seguidores', subs:'Inscritos (subs)', mediaViewers:'Média de viewers', mediaViewsLive:'Média de views por live',
     picoViewers:'Pico de viewers', horasAssistidas:'Horas assistidas', espectadoresUnicos:'Espectadores únicos', horasLive:'Horas de live',
     alcance:'Contas alcançadas', impressoes:'Impressões', engajamento:'Engajamento', curtidas:'Curtidas', mediaViews:'Média de views',
-    inscritos:'Inscritos', membros:'Membros', mediaReels:'Média de views nos reels',
+    inscritos:'Inscritos', membros:'Membros', visitantesSemanais:'Visitantes semanais', retencaoSemanal:'Retenção semanal', mediaReels:'Média de views nos reels',
     contasEngajadas:'Contas engajadas', engSeguidores:'Engajamento dos seguidores', mediaStories:'Média de views nos stories',
     mediaCurtidas:'Média de curtidas', mediaComentarios:'Média de comentários', visitasPerfil:'Visitas ao perfil', posts:'Posts',
     videos:'Vídeos', conclusao:'Assistem até o fim', mediaShorts:'Média de views nos shorts',
@@ -47,7 +47,7 @@ const MK_TXT = {
     seguidores:'Followers', subs:'Subscribers', mediaViewers:'Average viewers', mediaViewsLive:'Average views per stream',
     picoViewers:'Peak viewers', horasAssistidas:'Hours watched', espectadoresUnicos:'Unique viewers', horasLive:'Hours streamed',
     alcance:'Accounts reached', impressoes:'Impressions', engajamento:'Engagement', curtidas:'Likes', mediaViews:'Average views',
-    inscritos:'Subscribers', membros:'Members', mediaReels:'Average reel views',
+    inscritos:'Subscribers', membros:'Members', visitantesSemanais:'Weekly visitors', retencaoSemanal:'Weekly retention', mediaReels:'Average reel views',
     contasEngajadas:'Accounts engaged', engSeguidores:'Follower engagement', mediaStories:'Average story views',
     mediaCurtidas:'Average likes', mediaComentarios:'Average comments', visitasPerfil:'Profile views', posts:'Posts',
     videos:'Videos', conclusao:'Completion rate', mediaShorts:'Average Shorts views',
