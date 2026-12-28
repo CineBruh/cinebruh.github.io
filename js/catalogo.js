@@ -226,20 +226,56 @@ function render(){
   if(typeof renderContinue === 'function') renderContinue();
 }
 
+function syncFilterUI(){
+  const extraCount = (activeStatus !== 'all' ? 1 : 0) + (activeLang !== 'all' ? 1 : 0) + (activeSort !== 'padrao' ? 1 : 0);
+  const anyActive = extraCount > 0 || activeCat !== 'todos' || !!query;
+  const btn = document.getElementById('btn-filters');
+  const badge = document.getElementById('fbadge');
+  const clear = document.getElementById('btn-clear-filters');
+  if(badge){ badge.textContent = extraCount; badge.hidden = extraCount === 0; }
+  if(btn) btn.classList.toggle('has-active', extraCount > 0);
+  if(clear) clear.hidden = !anyActive;
+}
+
+const btnFilters = document.getElementById('btn-filters');
+const filterExtra = document.getElementById('filter-extra');
+if(btnFilters && filterExtra){
+  btnFilters.addEventListener('click', ()=>{
+    const open = filterExtra.classList.toggle('open');
+    btnFilters.classList.toggle('open', open);
+    btnFilters.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+}
+const btnClearFilters = document.getElementById('btn-clear-filters');
+if(btnClearFilters){
+  btnClearFilters.addEventListener('click', ()=>{
+    activeCat = 'todos'; activeStatus = 'all'; activeLang = 'all'; activeSort = 'padrao'; sortDir = 1; query = '';
+    searchEl.value = '';
+    document.querySelectorAll('#pills .pill').forEach(p=>p.classList.toggle('active', p.dataset.cat === 'todos'));
+    document.querySelectorAll('#statuspills .lpill').forEach(p=>p.classList.toggle('active', p.dataset.status === 'all'));
+    document.querySelectorAll('#langpills .lpill').forEach(p=>p.classList.toggle('active', p.dataset.lang === 'all'));
+    document.querySelectorAll('#sortpills .lpill').forEach(p=>{
+      p.classList.toggle('active', p.dataset.sort === 'padrao');
+      const d = p.querySelector('.sdir'); if(d) d.remove();
+    });
+    syncFilterUI(); render();
+  });
+}
+
 document.getElementById('pills').addEventListener('click', e=>{
   const btn = e.target.closest('.pill'); if(!btn) return;
   document.querySelectorAll('#pills .pill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active'); activeCat = btn.dataset.cat; render(); toResults();
+  btn.classList.add('active'); activeCat = btn.dataset.cat; syncFilterUI(); render(); toResults();
 });
 document.getElementById('statuspills').addEventListener('click', e=>{
   const btn = e.target.closest('.lpill'); if(!btn) return;
   document.querySelectorAll('#statuspills .lpill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active'); activeStatus = btn.dataset.status; render(); toResults();
+  btn.classList.add('active'); activeStatus = btn.dataset.status; syncFilterUI(); render(); toResults();
 });
 document.getElementById('langpills').addEventListener('click', e=>{
   const btn = e.target.closest('.lpill'); if(!btn) return;
   document.querySelectorAll('#langpills .lpill').forEach(p=>p.classList.remove('active'));
-  btn.classList.add('active'); activeLang = btn.dataset.lang; render(); toResults();
+  btn.classList.add('active'); activeLang = btn.dataset.lang; syncFilterUI(); render(); toResults();
 });
 document.getElementById('sortpills').addEventListener('click', e=>{
   const btn = e.target.closest('.lpill'); if(!btn) return;
@@ -254,9 +290,9 @@ document.getElementById('sortpills').addEventListener('click', e=>{
     btn.insertAdjacentHTML('beforeend', `<span class="sdir" aria-hidden="true">${sortDir > 0 ? '↓' : '↑'}</span>`);
     btn.title = `${SORT_DIR_LBL[s][sortDir > 0 ? 0 : 1]} · clique de novo pra inverter`;
   }
-  render(); toResults();
+  syncFilterUI(); render(); toResults();
 });
-searchEl.addEventListener('input', e=>{ query = e.target.value.trim(); render(); });
+searchEl.addEventListener('input', e=>{ query = e.target.value.trim(); syncFilterUI(); render(); });
 
 function toResults(){
   const sec = shelves.querySelector('.section') || shelves;

@@ -22,9 +22,20 @@
 
 /* ---------- Filtros (a faixa de busca + categorias gruda no topo ao rolar) ---------- */
 .filter-cats{position:sticky;top:0;z-index:45;background:var(--bg);border-bottom:3px solid var(--border);padding:var(--s3) 0}
-.filter-extra{position:relative;z-index:30;background:var(--bg);padding:var(--s3) 0;border-bottom:3px solid var(--border)}
+.filter-extra{position:relative;z-index:30;background:var(--bg);padding:var(--s2) 0;border-bottom:3px solid var(--border)}
 .filters-inner{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad-page);display:flex;gap:var(--s3) var(--s4);flex-wrap:wrap;align-items:center}
-.search{display:flex;align-items:center;gap:var(--s2);min-height:var(--h-ctl);background:var(--paper);border:3px solid var(--border);border-radius:var(--r-pill);padding:0 var(--s4);box-shadow:var(--shadow-sm);flex:1 1 240px;min-width:0;max-width:420px}
+.search-row{display:flex;align-items:center;gap:var(--s2);flex:1 1 240px;min-width:0;max-width:420px}
+.search{display:flex;align-items:center;gap:var(--s2);min-height:var(--h-ctl);background:var(--paper);border:3px solid var(--border);border-radius:var(--r-pill);padding:0 var(--s4);box-shadow:var(--shadow-sm);flex:1 1 auto;min-width:0}
+.filter-toggle{display:none;align-items:center;gap:6px;flex:none;min-height:var(--h-ctl);padding:0 var(--s3);background:var(--paper);color:var(--ink);border:3px solid var(--border);border-radius:var(--r-pill);box-shadow:var(--shadow-sm);font-family:var(--display);font-size:var(--fs-sm);letter-spacing:.3px;cursor:pointer;white-space:nowrap}
+.filter-toggle.open,.filter-toggle.has-active{background:var(--accent);color:#fff}
+[data-theme="dark"] .filter-toggle.open,[data-theme="dark"] .filter-toggle.has-active{background:#ff68b4;color:#1a0f14}
+.fbadge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:var(--r-pill);background:#fff;color:#1a0f14;font-size:11px;font-weight:900;line-height:1}
+.fbadge[hidden]{display:none}
+.filter-extra .filters-inner{gap:var(--s2) var(--s3);align-items:center}
+.filter-extra .lang-group{background:var(--paper);border:2px solid var(--border);border-radius:var(--r-lg);padding:4px 8px;gap:6px}
+.filter-extra .lpill{min-height:32px;padding:0 var(--s3);font-size:13px;border-width:2px}
+.fclear{margin-left:auto;border-color:var(--accent);color:var(--accent);background:transparent}
+.fclear[hidden]{display:none}
 /* 16px: abaixo disso o iPhone dá zoom na página ao tocar no campo */
 .search input{border:none;outline:none;background:transparent;font-family:var(--body);font-size:var(--fs-md);width:100%;min-width:0;color:var(--ink)}
 .pills{display:flex;gap:var(--s2);flex-wrap:wrap}
@@ -175,6 +186,27 @@ a.rp-chip:hover{transform:translate(-1px,-1px)}
 .cap.locked.inc .cap-art{filter:grayscale(1) contrast(.95)}
 .empty{text-align:center;padding:var(--s8) var(--pad-page);color:var(--muted);font-family:var(--display);font-size:var(--fs-xl)}
 
+@media (max-width:768px){
+  .filter-cats,.filter-extra{padding:var(--s2) 0;max-width:100vw;overflow:hidden;min-width:0}
+  .filter-cats .filters-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  .filter-cats .filters-inner > *{min-width:0}
+  .search-row{max-width:none;width:100%;flex:none}
+  .search{padding:0 var(--s3)}
+  .filter-toggle{display:inline-flex}
+  .pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:var(--s2);margin:0 calc(-1 * var(--pad-page));padding:0 var(--pad-page);touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex:0 0 auto;white-space:nowrap}
+  .filter-cats .pill{min-height:36px;font-size:var(--fs-xs);padding:0 var(--s3);gap:6px}
+  .pill .ic{width:10px;height:10px}
+  /* painel de filtros extras: recolhido por padrão no celular; ao abrir, cada grupo quebra limpo sem rolagem lateral escondida */
+  .filter-extra{display:none}
+  .filter-extra.open{display:block;padding:var(--s3) 0}
+  .filter-extra .filters-inner{display:flex;flex-direction:column;align-items:stretch;gap:var(--s2)}
+  .filter-extra .lang-group{display:flex;flex-wrap:wrap;gap:6px;padding:var(--s2) var(--s3)}
+  .filter-extra .lang-group .lg-label{flex:1 1 100%;font-size:11px;margin-bottom:2px}
+  .filter-extra .lpill{min-height:34px;font-size:var(--fs-xs);padding:0 var(--s3)}
+  .fclear{margin-left:0;align-self:flex-start}
+}
 @media (max-width:600px){
   /* minmax(0,…): um título comprido sem espaço (ex.: nome de VOD) não alarga a coluna e empurra a página pra fora da tela */
   .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -189,25 +221,7 @@ a.rp-chip:hover{transform:translate(-1px,-1px)}
   .cap-aka{font-size:9.5px}
   .cap-nota b{font-size:12px}
   .hero{padding:var(--s4) var(--pad-page)}
-  /* a fileira de categorias não quebra linha; sem isso a largura "natural" dela (todas as pílulas lado a lado)
-     alargava a faixa inteira e a busca esticava pra fora da tela. overflow:hidden + grid minmax(0,…) prendem
-     a faixa na largura da tela, e quem rola pro lado é só a fileira de pílulas */
-  .filter-cats,.filter-extra{padding:var(--s2) 0;max-width:100vw;overflow:hidden;min-width:0}
-  .filter-cats .filters-inner{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s2)}
-  .filter-cats .filters-inner > *{min-width:0}
-  .search{max-width:none;width:auto;flex:0 0 auto;padding:0 var(--s3)}
   .page,.shelves,#cont-cat{min-width:0;max-width:100vw}
-  /* filtros viram faixa de rolagem horizontal (padrão de app nativo) */
-  .filter-extra .filters-inner,.pills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .filter-extra .filters-inner::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
-  /* só na barra de filtros do catálogo: fora dela (ex.: calculadora do Patrocinar) as pílulas quebram linha normalmente */
-  .filter-extra .lang-group{flex-wrap:nowrap;flex:0 0 auto}
-  .pill,.filter-extra .lpill,.filter-extra .lang-group .lg-label{flex:0 0 auto;white-space:nowrap}
-  .pills{gap:var(--s2);margin:0 calc(-1 * var(--pad-page));padding:0 var(--pad-page);touch-action:pan-x pan-y;overscroll-behavior-x:contain}
-  /* chips da barra grudada no topo: 36px (exceção aos 44px de toque) pra barra não ocupar meia tela */
-  .filter-cats .pill,.filter-extra .lpill{min-height:36px;font-size:var(--fs-xs);padding:0 var(--s3);gap:6px}
-  .pill .ic{width:10px;height:10px}
-  .lang-group .lg-label{font-size:11px}
 }
 @media (max-width:430px){
   .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
