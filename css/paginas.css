@@ -263,6 +263,11 @@ a.tl-item{cursor:pointer}
 .ol-btn b{font-size:var(--fs-sm);line-height:1}
 .ol-btn.active{background:#ff68b4;color:#fff}
 .ol-btn:active{transform:scale(.96)}
+.ol-chatsw{display:inline-flex;align-items:center;gap:2px;flex:none;padding:2px;background:var(--paper);border:2px solid var(--border);border-radius:var(--r-pill)}
+.ol-chatsw .ol-btn{min-height:30px;padding:0 var(--s3);border:0;background:transparent;box-shadow:none}
+.ol-chatsw .ol-btn:hover{transform:none;box-shadow:none}
+.ol-chatsw .ol-btn[data-chat-plat="twitch"].active{background:#9146FF;color:#fff}
+.ol-chatsw .ol-btn[data-chat-plat="kick"].active{background:#53FC18;color:#0b0710}
 .ol.no-chat{grid-template-rows:auto auto;height:auto}
 .ol.no-chat .ol-chat{display:none}
 

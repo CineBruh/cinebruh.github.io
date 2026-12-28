@@ -5,6 +5,7 @@ let OFF = null;
 let olTimer = null;
 const OL_AGE_KEY = 'bru-18ok';
 const OL_CHAT_KEY = 'bru-ol-chat';
+const OL_CHAT_PLAT_KEY = 'bru-ol-chat-plat';
 const OL_HOST = location.hostname;   // a Twitch exige o endereço do site em "parent"
 const olGet = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
 
@@ -26,9 +27,18 @@ function olPlayerLink(p){
 const OL_PLAT = {kick:'Kick', twitch:'Twitch', youtube:'YouTube', loco:'Loco'};
 const olPlatName = p => (p && OL_PLAT[p.plataforma]) || 'na plataforma';
 const olDark = () => document.documentElement.getAttribute('data-theme') === 'dark';
-const olChatSrc = () => OFF && OFF.chat && OL_HOST
-  ? `https://www.twitch.tv/embed/${encodeURIComponent(OFF.chat)}/chat?parent=${OL_HOST}${olDark() ? '&darkpopout' : ''}` : '';
-const olChatPopout = () => OFF && OFF.chat ? `https://www.twitch.tv/popout/${encodeURIComponent(OFF.chat)}/chat?popout=` : '';
+const olChatPlat = () => (OFF && OFF.chatKick && olGet(OL_CHAT_PLAT_KEY) === 'kick') ? 'kick' : 'twitch';
+const olChatSrc = () => {
+  if(!OFF) return '';
+  if(olChatPlat() === 'kick' && OFF.chatKick) return `https://kick.com/popout/${encodeURIComponent(OFF.chatKick)}/chat`;
+  return OFF.chat && OL_HOST
+    ? `https://www.twitch.tv/embed/${encodeURIComponent(OFF.chat)}/chat?parent=${OL_HOST}${olDark() ? '&darkpopout' : ''}` : '';
+};
+const olChatPopout = () => {
+  if(!OFF) return '';
+  if(olChatPlat() === 'kick' && OFF.chatKick) return `https://kick.com/popout/${encodeURIComponent(OFF.chatKick)}/chat`;
+  return OFF.chat ? `https://www.twitch.tv/popout/${encodeURIComponent(OFF.chat)}/chat?popout=` : '';
+};
 
 /* horário da próxima sessão (sempre em horário de Brasília); ignora datas já passadas */
 function olWhen(px){
@@ -94,8 +104,9 @@ function olPlayerInner(){
 }
 function olChatInner(){
   const src = olChatSrc();
-  if(src) return `<iframe src="${esc(src)}" title="Chat da Twitch"></iframe>`;
-  return `<div class="ol-ph ol-ph-chat"><span class="ol-ph-ic">💬</span><b>Chat da Twitch</b>
+  const nome = olChatPlat() === 'kick' ? 'Kick' : 'Twitch';
+  if(src) return `<iframe src="${esc(src)}" title="Chat da ${nome}"></iframe>`;
+  return `<div class="ol-ph ol-ph-chat"><span class="ol-ph-ic">💬</span><b>Chat da ${nome}</b>
     <p>O chat aparece aqui no site publicado.</p>
     ${olChatPopout() ? `<a class="cta alt" href="${olChatPopout()}" target="_blank" rel="noopener">Abrir o chat ↗</a>` : ''}</div>`;
 }
@@ -127,6 +138,23 @@ function setChat(on){
   try{ localStorage.setItem(OL_CHAT_KEY, on ? '1' : '0'); }catch(e){}
 }
 
+function setChatPlat(plat){
+  if(!OFF || !OFF.chatKick) return;
+  const next = plat === 'kick' ? 'kick' : 'twitch';
+  try{ localStorage.setItem(OL_CHAT_PLAT_KEY, next); }catch(e){}
+  document.querySelectorAll('[data-chat-plat]').forEach(b => b.classList.toggle('active', b.dataset.chatPlat === next));
+  const ch = document.getElementById('ol-chat');
+  if(ch){
+    ch.setAttribute('aria-label', next === 'kick' ? 'Chat da Kick' : 'Chat da Twitch');
+    if(ch.dataset.on) ch.innerHTML = olChatInner();
+  }
+  const popBtn = document.getElementById('ol-chatpop');
+  if(popBtn){
+    popBtn.href = olChatPopout();
+    popBtn.title = `Abre o chat da ${next === 'kick' ? 'Kick' : 'Twitch'} numa janela separada`;
+  }
+}
+
 /* ---------- a aba ---------- */
 function renderOffline(site){
   OFF = site.offline || null;
@@ -134,6 +162,7 @@ function renderOffline(site){
   if(!OFF){ el.innerHTML = '<div class="band"><div class="soon"><p>Em breve 💜</p></div></div>'; return; }
   const px = olNext(), t = olWhen(px);
   const link = olPlayerLink(OFF.player), pop = olChatPopout();
+  const chatPlat = olChatPlat(), chatNome = chatPlat === 'kick' ? 'Kick' : 'Twitch';
   const canFs = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
   const chatOn = olGet(OL_CHAT_KEY) !== '0';
   const nextCard = px ? `<div class="ol-next">
@@ -165,12 +194,16 @@ function renderOffline(site){
   el.innerHTML = `
     <div class="ol${chatOn ? '' : ' no-chat'}" id="ol-wrap">
       <div class="ol-player" id="ol-player"></div>
-      <aside class="ol-chat" id="ol-chat" aria-label="Chat da Twitch"></aside>
+      <aside class="ol-chat" id="ol-chat" aria-label="Chat da ${chatNome}"></aside>
       <div class="ol-bar">
         <button class="ol-btn" type="button" id="ol-cinema" title="Esconde o menu do site"><b>🎞️</b><span>Modo cinema</span></button>
         ${canFs ? `<button class="ol-btn" type="button" id="ol-fs" title="Transmissão e chat em tela cheia"><b>⛶</b><span>Tela cheia</span></button>` : ''}
         <button class="ol-btn${chatOn ? '' : ' active'}" type="button" id="ol-chatbtn"><b>💬</b><span>${chatOn ? 'Esconder chat' : 'Mostrar chat'}</span></button>
-        ${pop ? `<a class="ol-btn" href="${pop}" target="_blank" rel="noopener" title="Abre o chat da Twitch numa janela separada"><b>↗</b><span>Chat em janela</span></a>` : ''}
+        ${OFF.chat && OFF.chatKick ? `<div class="ol-chatsw" role="group" aria-label="Escolher chat">
+          <button class="ol-btn${chatPlat === 'twitch' ? ' active' : ''}" type="button" data-chat-plat="twitch">Twitch</button>
+          <button class="ol-btn${chatPlat === 'kick' ? ' active' : ''}" type="button" data-chat-plat="kick">Kick</button>
+        </div>` : ''}
+        ${pop ? `<a class="ol-btn" id="ol-chatpop" href="${pop}" target="_blank" rel="noopener" title="Abre o chat da ${chatNome} numa janela separada"><b>↗</b><span>Chat em janela</span></a>` : ''}
         ${link ? `<a class="ol-btn" href="${escUrl(link)}" target="_blank" rel="noopener"><b>↗</b><span>Abrir na ${esc(olPlatName(OFF.player))}</span></a>` : ''}
       </div>
     </div>
@@ -201,6 +234,8 @@ function renderOffline(site){
 }
 
 document.getElementById('offline-box').addEventListener('click', e=>{
+  const sw = e.target.closest('[data-chat-plat]');
+  if(sw){ setChatPlat(sw.dataset.chatPlat); return; }
   if(!e.target.closest('#ol-age')) return;
   try{ localStorage.setItem(OL_AGE_KEY, '1'); }catch(err){}
   const pl = document.getElementById('ol-player'); if(pl){ delete pl.dataset.on; olMount(); }
@@ -229,8 +264,8 @@ onLeave.push(olUnmount);
 
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && document.body.classList.contains('ol-cinema') && !document.fullscreenElement) setCinema(false); });
 
-/* trocou o tema: recarrega o chat no tema certo */
+/* trocou o tema: recarrega o chat da Twitch no tema certo */
 new MutationObserver(()=>{
   const ch = document.getElementById('ol-chat');
-  if(ch && ch.dataset.on && olChatSrc()){ ch.innerHTML = olChatInner(); }
+  if(ch && ch.dataset.on && olChatPlat() === 'twitch' && olChatSrc()){ ch.innerHTML = olChatInner(); }
 }).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
