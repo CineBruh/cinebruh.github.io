@@ -1,11 +1,18 @@
 {
   "_leia": "Gerado pelo robô a partir da lista CRONOGRAMA do Trello (não edite à mão). status: confirmado | adiado | standby | cancelado. hora = horário daquele dia (sem hora, vale \"horario\"). offline = próxima sessão de React Offline (cartão com etiqueta Off Live).",
   "exemplo": false,
-  "atualizadoEm": "2026-12-27T07:01:16-03:00",
+  "atualizadoEm": "2026-12-29T01:01:23-03:00",
   "horario": "23h",
   "aviso": "O cronograma pode mudar por imprevistos. Quando algo for adiado ou cancelado, aparece marcado aqui.",
   "dias": [],
   "fila": [
+    {
+      "titulo": "Beck",
+      "cat": "animes",
+      "lang": "leg",
+      "eps": "T1 Eps 11 ao 16",
+      "patrocinador": "JeboyWolfgold"
+    },
     {
       "titulo": "Dan Da Dan",
       "cat": "animes",
