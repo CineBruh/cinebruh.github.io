@@ -1757,5 +1757,24 @@
       "Skip to Loafer"
     ],
     "akav": 2
+  },
+  "Harry Potter (2026)": {
+    "url": "https://image.tmdb.org/t/p/w500/vJLjWhhhGNXtHZktXGB1QkzVTTE.jpg",
+    "tmdb": "tv/224377",
+    "ano": 2026,
+    "aka": [
+      "Harry Potter",
+      "Harry Potter",
+      "Harry Potter",
+      "Harry Potter e a Pedra Filosofal",
+      "哈利波特",
+      "哈利·波特与魔法石",
+      "해리포터",
+      "해리포터와 마법사의 돌",
+      "해리 포터와 마법사의 돌",
+      "Harry Potter e a Pedra Filosofal",
+      "Harry Potter and the Philosopher's Stone"
+    ],
+    "akav": 2
   }
 }
