@@ -1,5 +1,13 @@
 {
   "_leia": "Gerado pelo robô (não edite à mão). Avisos da última sincronização; o Discord recebe só os que aparecerem de novo.",
-  "avisos": [],
+  "avisos": [
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Domingo\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Quarta\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Quinta\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Sabado\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Segunda\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Sexta\"",
+    "Cartão do CRONOGRAMA sem data no título (ignorado): \"Terça\""
+  ],
   "semCapa": []
 }
